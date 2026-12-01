@@ -5,5 +5,10 @@
   "scripts": {
     "check": "pnpm -r run check",
     "test": "pnpm -r run test"
+  },
+  "pnpm": {
+    "overrides": {
+      "ws": "^8.23.0"
+    }
   }
 }
