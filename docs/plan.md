@@ -319,7 +319,7 @@ The existing T15 security work and stable-release review gate remain in force.
 - **Gate:** Rust DoD, node build/lint/tests, packed artifact checks and self-hosted n8n smoke test; then alignment commit.
 
 ### Phase 17 — Distribution
-- [ ] **T17.1** Add a separate, version-checked GitHub Actions release workflow with npm provenance; publish and verify `n8n-nodes-agentforge-guard@0.1.0`.
+- [ ] **T17.1** Add a separate, version-checked GitHub Actions release workflow with npm provenance; publish and verify `n8n-nodes-agentforge-guard@0.1.1`. The 0.1.0 tag was blocked by the fmt manifest-path invocation before any npm publication; keep its tag and logs.
   - [x] **T17.1a** Separate tag/version check, full runtime release gate, provenance and GitHub release automation. Includes retained audit/digest artifacts and manual deprecation rollback.
   - [ ] **T17.1b** Publish the integration tag after all gates pass; verify registry metadata and provenance.
 - [ ] **T17.2** Verify installation and execution of the published artifact in self-hosted n8n.
@@ -361,6 +361,7 @@ The existing T15 security work and stable-release review gate remain in force.
   - **Dependency deviation accepted by owner:** official n8n tooling brings upstream development advisories. Forced patched majors broke SDK APIs or official package lint and were reverted. The owner accepted this release-specific risk with retained logs and rollback; see `docs/n8n-release-risk.md` and `docs/n8n-development-audit.json`. Existing security scanning remains enabled and is not claimed green. Production artifact audit must pass. Fixed unrelated pre-existing pnpm adoption-worker lockfile drift.
   - **Commit coordination:** the owner committed some source files concurrently; those commits are preserved. Task completion and phase alignment are recorded in separate Conventional Commits without rewriting history.
   - **Release scope:** independent `n8n-v0.1.0`, with provenance, exact artifact hashes, retained reports and manual deprecation rollback. The immutable Rust/npm CLI `1.0.0-rc.6` is not republished; build the new gateway from the integration tag. Independent security review still gates stable Rust 1.0.0. External listings/verification/adoption remain open until evidenced.
+- 2026-11-26 — **T17 release correction:** `n8n-v0.1.0` at `b9a6cfc` was stopped before npm publication by `cargo fmt` running from the integration subdirectory without a manifest path (CI `45824477593`). Preserve that failed tag/run. The exact fixed invocation `cargo fmt --all --manifest-path ../../Cargo.toml --check` passes from the same directory. The intended first publication advances to 0.1.1; the existing development-risk acceptance and all release gates remain in force. JEF and complete runtime CI `45644917094` passed; local Rust DoD, official build/lint and 10 package tests pass after the correction. No tag was moved or deleted.
 
 - 2026-11-19 — T0.1: `license` field in Cargo deferred to T0.5 (no `Cargo.toml` exists yet). LICENSE-APACHE uses the standard terms-only text (as in serde).
 - 2026-11-19 — **Phase 0 aligned.** Gate passed (build, fmt, clippy `-D warnings`, test, cargo-deny). Deviations and notes:
