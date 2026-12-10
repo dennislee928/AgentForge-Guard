@@ -11,4 +11,6 @@ test('release acceptance never covers new advisories, escalated severity or unav
   assert.throws(() => assertReviewed(accepted, report('https://example.test/FAKE-new-advisory')));
   assert.throws(() => assertReviewed(accepted, report('https://example.test/FAKE-advisory', 'critical')));
   assert.throws(() => assertReviewed(accepted, { error: 'registry unavailable' }));
+  assert.throws(() => assertReviewed(accepted, { auditReportVersion: 2, vulnerabilities: [] }));
+  assert.throws(() => assertReviewed(accepted, report('https://example.test/FAKE-advisory', '__proto__')));
 });

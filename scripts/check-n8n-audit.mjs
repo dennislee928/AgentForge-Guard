@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 const severity = { info: 0, low: 1, moderate: 2, high: 3, critical: 4 };
 
 function findings(report) {
-  if (report?.auditReportVersion !== 2 || !report.vulnerabilities || report.error) {
+  if (report?.auditReportVersion !== 2 || !report.vulnerabilities ||
+      typeof report.vulnerabilities !== 'object' || Array.isArray(report.vulnerabilities) || report.error) {
     throw new Error('A complete npm audit report is required');
   }
   const out = new Map();
@@ -13,7 +14,7 @@ function findings(report) {
     if (!Array.isArray(item.via)) throw new Error('Invalid npm advisory entry');
     for (const advisory of item.via) {
       if (typeof advisory === 'string') continue;
-      if (typeof advisory.url !== 'string' || !(advisory.severity in severity)) {
+      if (typeof advisory.url !== 'string' || !Object.hasOwn(severity, advisory.severity)) {
         throw new Error('Invalid npm advisory identity or severity');
       }
       out.set(advisory.url, Math.max(out.get(advisory.url) ?? -1, severity[advisory.severity]));

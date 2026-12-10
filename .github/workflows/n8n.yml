@@ -36,6 +36,18 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm audit --omit=dev
+      - name: Record full advisory report and enforce accepted baseline
+        run: |
+          audit_status=0
+          npm audit --json > "$RUNNER_TEMP/n8n-development-audit.json" || audit_status=$?
+          echo "Full audit exit code: $audit_status"
+          node ../../scripts/check-n8n-audit.mjs ../../docs/n8n-development-audit.json "$RUNNER_TEMP/n8n-development-audit.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: n8n-ci-development-advisories
+          path: ${{ runner.temp }}/n8n-development-audit.json
+          if-no-files-found: warn
       - run: npm pack --dry-run --ignore-scripts
       - name: Install pinned self-hosted n8n runtime
         run: npm install --prefix "$RUNNER_TEMP/afg-n8n" --no-audit --no-fund n8n@2.49.6
