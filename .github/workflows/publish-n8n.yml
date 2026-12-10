@@ -23,6 +23,9 @@ jobs:
         working-directory: packages/n8n-nodes-agentforge-guard
     steps:
       - uses: actions/checkout@v4
+      - name: Required release records are committed
+        working-directory: .
+        run: git ls-files --error-unmatch docs/n8n-release-risk.md docs/n8n-development-audit.json docs/n8n-verification-submission.md .github/workflows/rollback-n8n.yml scripts/check-n8n-audit.mjs
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -53,6 +56,8 @@ jobs:
           audit_status=0
           npm audit --json > development-audit.json || audit_status=$?
           echo "$audit_status" > development-audit-exit-code.txt
+      - name: Reject new findings outside the owner's accepted baseline
+        run: node ../../scripts/check-n8n-audit.mjs ../../docs/n8n-development-audit.json development-audit.json
       - uses: actions/upload-artifact@v4
         with:
           name: n8n-development-advisories

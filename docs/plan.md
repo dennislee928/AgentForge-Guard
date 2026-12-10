@@ -319,7 +319,7 @@ The existing T15 security work and stable-release review gate remain in force.
 - **Gate:** Rust DoD, node build/lint/tests, packed artifact checks and self-hosted n8n smoke test; then alignment commit.
 
 ### Phase 17 — Distribution
-- [ ] **T17.1** Add a separate, version-checked GitHub Actions release workflow with npm provenance; publish and verify `n8n-nodes-agentforge-guard@0.1.1`. The 0.1.0 tag was blocked by the fmt manifest-path invocation before any npm publication; keep its tag and logs.
+- [ ] **T17.1** Add a separate, version-checked GitHub Actions release workflow with npm provenance; publish and verify `n8n-nodes-agentforge-guard@0.1.2`. The 0.1.0 tag was blocked before npm publication; keep that tag and logs, plus the unpublished local 0.1.1 candidate.
   - [x] **T17.1a** Separate tag/version check, full runtime release gate, provenance and GitHub release automation. Includes retained audit/digest artifacts and manual deprecation rollback.
   - [ ] **T17.1b** Publish the integration tag after all gates pass; verify registry metadata and provenance.
 - [ ] **T17.2** Verify installation and execution of the published artifact in self-hosted n8n.
@@ -354,6 +354,10 @@ The existing T15 security work and stable-release review gate remain in force.
 - **v0.4:** run the contract tests against the mocked Worker, plus the opt-in live run.
 
 ## Alignment log
+
+- 2026-12-11 — **Publication recovery:** preserve the unpublished local 0.1.1 candidate and use a fresh 0.1.2 release target, avoiding any tag replacement. Explicitly stage the ignored risk packet and require all release records to be tracked. A release-specific audit guard rejects new advisory identities, increased severity or unavailable reports beyond the owner's recorded baseline; the existing full Security workflow stays enabled. Add the full Rust DoD to branch CI as well as tag CI because the reconstructed local environment no longer includes cargo-deny. npm build/lint and Rust fmt/clippy pass locally; remaining checks are gated by CI before publication. External n8n verification and directory listing are still unclaimed.
+
+- 2026-12-09 — **Release recovery audit:** npm still returns E404 and GitHub confirms no remote `n8n-v0.1.1` ref. The interrupted 0.1.1 push never published a tag or package. The local release-risk document was hidden by `/docs` in `.gitignore` and was not committed; explicitly track it and require the risk packet/rollback workflow in the release gate. Preserve the old local candidate separately, finalize the unpublished local tag only after checks, and use a normal push (never force a remote tag). Rust tooling is available again after the intervening environment changes. Keep external listing and verification tasks open until observed.
 
 - 2026-11-25 — **Phase 16 aligned (n8n MVP).** Re-read architecture, T16 tasks and existing stable-release blockers. Rust fmt, clippy with denied warnings, workspace tests and cargo-deny pass. Official n8n build/lint and 8 node/artifact/HTTP integration tests pass. CI `45641771911` passed real n8n 2.49.6 tarball installation and workflow execution (four engine effects, Security Validate, Analyze, changed policy, invalid authentication) plus Linux Docker isolation. No deny/adversarial/isolation test was weakened.
   - **Architecture:** `afg gateway` is an evaluation-only CLI module using axum and the same `afg-core`; fixed operator project/hash, authenticated and bounded requests, policy reload checks. The node has no runtime dependencies or native executables. Remote evaluation is advice, not an execution permit on a different host.

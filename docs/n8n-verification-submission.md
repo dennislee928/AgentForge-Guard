@@ -1,8 +1,8 @@
 # Official n8n verification submission packet
 
-Package: `n8n-nodes-agentforge-guard@0.1.1`.
+Package: `n8n-nodes-agentforge-guard@0.1.2`.
 Repository: `https://github.com/dennislee928/AgentForge-Guard`.
-Release tag: `n8n-v0.1.1` (confirm publication before submitting).
+Release tag: `n8n-v0.1.2` (confirm publication before submitting).
 Submission destination: [n8n Creator Portal](https://creators.n8n.io/nodes).
 
 ## Description for review
