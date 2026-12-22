@@ -337,6 +337,28 @@ The existing T15 security work and stable-release review gate remain in force.
 - [ ] **T18.4** Track real npm adoption and third-party usage with reproducible observations; no synthetic downloads.
 - **Gate:** recorded submission, templates, tested JEF integration and real adoption evidence; then alignment commit. An external review is not an agent-completable certification.
 
+## Milestone — OpenSSF assurance
+
+Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is in `docs/openssf.md`; anything unproven stays Unmet.
+
+### Phase 19 — Baseline Level 1
+- [x] **T19.1** Stop splicing action inputs into shell scripts; add a regression test for CI definitions.
+- [ ] **T19.2** Record evidence for every Level 1 control; link the private reporting form.
+- [ ] **T19.3** Protect `main` (PR and checks required, no force-push or deletion), confirm MFA, save the badge answers.
+
+### Phase 20 — Scorecard 8.0+
+- [ ] **T20.1** Pin actions and CI-installed tools.
+- [ ] **T20.2** Disclosure timeframe in `SECURITY.md`; provenance files on release assets.
+
+### Phase 21 — Baseline Level 2
+- [ ] **T21.1** Governance, roles, DCO check, dependency policy, build instructions.
+- [ ] **T21.2** Design, interface and security-assessment docs; advisory process.
+
+### Phase 22 — Silver
+- [ ] **T22.1** Code of conduct, roadmap, coding standards, assurance case, release verification.
+- [ ] **T22.2** Statement coverage of at least 80%, measured in CI.
+- [ ] **T22.3** Reproducible build check; access continuity (needs a second trusted person).
+
 ## Verification
 
 - **Every task:** `cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace`.
