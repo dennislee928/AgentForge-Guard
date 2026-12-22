@@ -225,6 +225,7 @@ The Claude Code hook JSON contract and the Codex config keys must be verified ag
 ## Milestone v1.0 — Stable
 
 - [x] **T13.1** Add fuzzing of the normalizer and policy parser (`cargo-fuzz`) and run it in a scheduled CI job.
+- [x] **T13.1 follow-up** Select nightly explicitly in the fuzz job despite the workspace's stable pin.
 - [~] **T13.2** *(internal red-team review done, with 4 findings fixed and regression-tested; an independent external review is still pending and is a v1.0 release blocker)* Have someone review the threat model, and add a regression test for every bypass found.
 - [x] **T13.3** Add a supply-chain workflow (`security.yml`): cargo-audit, cargo-deny, OSV, CodeQL, Dependabot.
 - [x] **T13.4** Add a release workflow (`release.yml`). It builds binaries for macOS arm64/x64, Linux x64/arm64 and Windows x64, and produces an SBOM (CycloneDX), cosign signing and SLSA provenance. It also publishes to crates.io, after checking that the name is free.
@@ -250,6 +251,7 @@ Users install a released binary without cloning the repository. Go users use the
 
 - [x] **T14.12** Prepare `1.0.0-rc.6`: update workspace, lockfile and installation examples for the merged integrity/test improvements, preserve release-candidate status, and pass local release checks. Fmt, clippy, 187 Rust tests, cargo-deny, 18 npm tests and verification of all five packaged crates passed.
 - [ ] **T14.13** Publish `1.0.0-rc.6`: tag the exact commit after CI and Security pass; verify GitHub artifacts, npm signatures/attestations, package self-tests, host launcher version and crates.io publication. Request fresh Socket package reports after publication and distinguish pending scans from completed findings.
+- [x] **Release notes check** Before tagging an afg release, add one `## [vX.Y.Z]` section to `CHANGELOG.md` with the exact tag, including any prerelease suffix. Summarize the changes and upgrade impact. The release job checks for a single nonempty entry. Reviewers check the content. The n8n integration maintains its own `RELEASE.md`.
 
 ## Milestone v1.1 — Security Validation & Adoption
 
@@ -495,7 +497,7 @@ The existing T15 security work and stable-release review gate remain in force.
     - `cargo package --workspace` verifies every crate.
     - The real `~/.config/agentforge` was untouched by tests, and no `afg-` containers were left behind.
   - **Why `-rc.1`.** T13.2 asked for *someone else* to review the threat model. I did an internal red-team pass, which found and fixed four gaps with regression tests: hardlinks, unlisted secret stores, policy tampering (now caught by trust pinning), and Edit rules for afg's own config. An independent external review hasn't happened. SECURITY.md makes it a release blocker, and the plan forbids claiming production readiness without it. **`v1.0.0` is blocked only on that review.**
-  - **T13.1.** The cargo-fuzz targets run weekly on nightly in CI. Locally there is no nightly toolchain; I chose not to install one on the user's machine. The same invariants run on stable as proptest properties (about 8,000 cases per run).
+  - **T13.1.** The weekly workflow schedules three cargo-fuzz targets. [Run 50784186815](https://github.com/dennislee928/AgentForge-Guard/actions/runs/50784186815) selected stable and failed before fuzzing. The job now requests nightly explicitly. Confirm that all three targets run via workflow dispatch. The stable suite separately checks the same invariants with proptest (about 8,000 cases per run).
   - **T13.4 deviations and findings.**
     - The embedded policies and language profiles moved into their crates, which closes the `include_str!` packaging risk carried since Phase 1.
     - The CLI package is renamed `agentforge-guard` (the binary is still `afg`). All the crate names were checked and are free on crates.io; none are reserved or published.
