@@ -343,7 +343,7 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 
 ### Phase 19 — Baseline Level 1
 - [x] **T19.1** Stop splicing action inputs into shell scripts; add a regression test for CI definitions.
-- [ ] **T19.2** Record evidence for every Level 1 control; link the private reporting form.
+- [x] **T19.2** Record evidence for every Level 1 control; link the private reporting form.
 - [ ] **T19.3** Protect `main` (PR and checks required, no force-push or deletion), confirm MFA, save the badge answers.
 
 ### Phase 20 — Scorecard 8.0+

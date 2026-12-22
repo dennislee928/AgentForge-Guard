@@ -4,6 +4,7 @@
 |---|---|
 | [policy-reference.md](policy-reference.md) | Every `agentforge.yaml` field, how commands are decided, matching rules, protected paths, audit records |
 | [security-boundaries.md](security-boundaries.md) | Managed vs. integration mode, what afg does **not** protect against, known limitations |
+| [openssf.md](openssf.md) | Evidence behind the OpenSSF badge answers |
 | [threat-model.md](threat-model.md) | Attacker, assets, trust tiers T0–T3, bypass classes (each with tests) |
 | [provider-compatibility.md](provider-compatibility.md) | Local, Docker and Cloudflare backends; CI features a sandbox can't reproduce |
 | [benchmarks.md](benchmarks.md) | Evaluation and executor overhead |
