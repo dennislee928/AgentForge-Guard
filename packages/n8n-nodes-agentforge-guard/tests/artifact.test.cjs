@@ -15,7 +15,8 @@ test('npm artifact includes exactly the declared runtime assets and loads with t
       cwd: root, encoding: 'utf8', env: { PATH: process.env.PATH, HOME: scratch }, timeout: 30000,
     });
     assert.equal(packed.status, 0, packed.stderr);
-    const [manifest] = JSON.parse(packed.stdout);
+    const packedJson = JSON.parse(packed.stdout);
+    const [manifest] = Array.isArray(packedJson) ? packedJson : Object.values(packedJson);
     const files = manifest.files.map(x => x.path).sort();
     const pkg = require('../package.json');
     assert.deepEqual(files, [...pkg.files, 'README.md', 'package.json'].sort());

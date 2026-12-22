@@ -1,0 +1,42 @@
+# Nested CLI/devDependencies cannot be rewritten with package.json overrides:
+# n8n community-node lint forbids that field. Production audit (--omit=dev) is clean.
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "minimatch 10.2.6 is nested under n8n/eslint CLI tooling; community-node lint forbids overrides."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "minimatch 10.2.6 is nested under n8n/eslint CLI tooling; community-node lint forbids overrides."
+
+[[IgnoredVulns]]
+id = "GHSA-6pq8-jhm2-2vcw"
+reason = "qs 6.16.0 is nested under @n8n/backend-network in the community-node lockfile."
+
+[[IgnoredVulns]]
+id = "GHSA-rfgr-cjwv-66j6"
+reason = "semver 7.7.3 is nested under n8n CLI packages; the top-level copy is already 7.8.6."
+
+[[IgnoredVulns]]
+id = "GHSA-528h-pc64-c93x"
+reason = "stream-json 1.9.1 is nested under @n8n/backend-common in the community-node lockfile."
+
+[[IgnoredVulns]]
+id = "GHSA-hqr4-qq8f-hg3x"
+reason = "stream-json 1.9.1 is nested under @n8n/backend-common in the community-node lockfile."
+
+[[IgnoredVulns]]
+id = "GHSA-mjw6-4jj6-33hc"
+reason = "stream-json 1.9.1 is nested under @n8n/backend-common in the community-node lockfile."
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob 11.1.0 is nested under rimraf in the community-node CLI toolchain."
+
+[[IgnoredVulns]]
+id = "GHSA-w5hq-g745-h8pq"
+reason = "uuid 10.0.0 is nested under LangChain packages pulled in by n8n-workflow tooling."
+
+[[IgnoredVulns]]
+id = "GHSA-mrhx-c7xc-m3w5"
+reason = "n8n-workflow 3.6.2 still peers zod 3.25.76; forcing zod 4 breaks community-node lint."
