@@ -62,9 +62,9 @@
     "access": "public"
   },
   "devDependencies": {
-    "@n8n/node-cli": "1.2.1",
+    "@n8n/node-cli": "1.6.5",
     "eslint": "9.39.4",
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "n8n-workflow": "2.49.4"
   },
   "peerDependencies": {
