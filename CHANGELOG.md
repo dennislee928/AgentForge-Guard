@@ -10,13 +10,13 @@ The npm launcher now checks the installed executable against its platform packag
 
 ## [v1.0.0-rc.5](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.5) · 2026-11-22
 
-Platform packages now include only the intended executable under `bin/`. Packaging tests unpack all six npm tarballs, check their contents and version pins, and run the launcher with the host package. The documentation includes instructions for verifying signed archives and comparing installed binaries.
+Platform packages now include only the intended executable under `bin/`. Packaging tests unpack all six npm tarballs, check their contents and version pins, and run the launcher with the host package. The documentation includes instructions for verifying signed archives and comparing the binary in an npm tarball with the signed release binary.
 
 **Upgrade impact.** npm users who inspect or redistribute platform packages should refresh their cached tarballs and use the verification instructions for the exact release tag.
 
 ## [v1.0.0-rc.4](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.4) · 2026-11-22
 
-The npm packages now use the MIT license. Each platform package provides a JavaScript entry point that returns the path to its executable. The source code and Rust crates retain the choice of MIT or Apache-2.0.
+The `agentforge-guard` npm package and its platform packages now use the MIT license. Each platform package provides a JavaScript entry point that returns the path to its executable. The source code and Rust crates retain the choice of MIT or Apache-2.0.
 
 **Upgrade impact.** Consumers that record npm licensing should update their inventory. Integrations can use the exported path instead of relying on the internal directory layout.
 
