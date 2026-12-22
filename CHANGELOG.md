@@ -1,0 +1,45 @@
+# AgentForge Guard changelog
+
+These notes cover the initial source snapshot and the 1.0.0 release candidates. Dates are in UTC. The release candidates are intended for evaluation. See the [security policy](SECURITY.md) for review status and reporting instructions.
+
+## [v1.0.0-rc.6](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.6) · 2026-11-22
+
+The npm launcher now checks the installed executable against its platform package manifest before starting. It verifies the package identity, version, target, path and SHA-256 digest. All six npm packages include runnable self-tests.
+
+**Upgrade impact.** Missing metadata, an altered executable or a symlink in place of the binary can now prevent startup. If that happens, reinstall the matching package version and verify its provenance. The bundled digest detects damage but cannot establish origin if the verifier and manifest have also been replaced.
+
+## [v1.0.0-rc.5](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.5) · 2026-11-22
+
+Platform packages now include only the intended executable under `bin/`. Packaging tests unpack all six npm tarballs, check their contents and version pins, and run the launcher with the host package. The documentation includes instructions for verifying signed archives and comparing installed binaries.
+
+**Upgrade impact.** npm users who inspect or redistribute platform packages should refresh their cached tarballs and use the verification instructions for the exact release tag.
+
+## [v1.0.0-rc.4](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.4) · 2026-11-22
+
+The npm packages now use the MIT license. Each platform package provides a JavaScript entry point that returns the path to its executable. The source code and Rust crates retain the choice of MIT or Apache-2.0.
+
+**Upgrade impact.** Consumers that record npm licensing should update their inventory. Integrations can use the exported path instead of relying on the internal directory layout.
+
+## [v1.0.0-rc.3](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.3) · 2026-11-22
+
+The Cloudflare adapter now returns a generic error to the client when a sandbox request fails and logs details on the server. Release builds use link-time optimization and strip symbols to reduce binary size. The npm publishing workflow also updates the default distribution tag while the project is in prerelease.
+
+**Upgrade impact.** Cloudflare operators should use server logs to diagnose failures. Pin an explicit version in automation if you need reproducible installs. See [PR #17](https://github.com/dennislee928/AgentForge-Guard/pull/17) for the error-handling and test-fixture changes.
+
+## [v1.0.0-rc.2](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.2) · 2026-11-21
+
+The npm distribution adds package documentation and metadata for supply-chain tooling. CI fixes address the Zig toolchain on macOS and the handling of Go test fixtures during dependency scans.
+
+**Upgrade impact.** This release primarily helps npm users and maintainers who inspect package metadata or reproduce CI checks. The package documentation is the main user-facing change.
+
+## [v1.0.0-rc.1](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.1) · 2026-11-21
+
+This release candidate introduces the npm distribution and shell installer, prepares the Rust crates for publishing, and provides downloadable platform builds. It also fixes the Apple Silicon build and updates release automation.
+
+**Upgrade impact.** Users of the initial source snapshot can install a packaged build. Use the full release tag when selecting an archive, especially if you previously identified the snapshot by the version in its Cargo manifest.
+
+## [0.0.1](https://github.com/dennislee928/AgentForge-Guard/releases/tag/0.0.1) · 2026-11-21
+
+The initial source snapshot introduces `afg`, a command-line tool that applies a policy to commands proposed by AI coding agents. The policy can allow local execution, isolate work in Docker, require human approval or deny a command. Decisions are recorded in a redacted audit log.
+
+**Installation note.** The GitHub tag is `0.0.1`, while the [workspace manifest](https://github.com/dennislee928/AgentForge-Guard/blob/0.0.1/Cargo.toml) identifies the code as `1.0.0-rc.1`. Use the Git tag to reproduce this snapshot. No prebuilt binaries are attached to this release.
