@@ -16,6 +16,13 @@ Every decision goes into a **redacted audit log**, which you can export as SARIF
 
 **Status:** `1.0.0-rc.6`, a release candidate. It's not production-ready yet, because an independent security review is still pending (see [SECURITY.md](SECURITY.md)). The roadmap is in [docs/plan.md](docs/plan.md).
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dennislee928/AgentForge-Guard/badge)](https://scorecard.dev/viewer/?uri=github.com/dennislee928/AgentForge-Guard)
+[![agentforge-guard dependencies](https://deps.rs/crate/agentforge-guard/1.0.0-rc.6/status.svg)](https://deps.rs/crate/agentforge-guard/1.0.0-rc.6)
+[![afg-core dependencies](https://deps.rs/crate/afg-core/1.0.0-rc.6/status.svg)](https://deps.rs/crate/afg-core/1.0.0-rc.6)
+[![afg-detect dependencies](https://deps.rs/crate/afg-detect/1.0.0-rc.6/status.svg)](https://deps.rs/crate/afg-detect/1.0.0-rc.6)
+[![afg-executor dependencies](https://deps.rs/crate/afg-executor/1.0.0-rc.6/status.svg)](https://deps.rs/crate/afg-executor/1.0.0-rc.6)
+[![afg-report dependencies](https://deps.rs/crate/afg-report/1.0.0-rc.6/status.svg)](https://deps.rs/crate/afg-report/1.0.0-rc.6)
+
 ---
 
 ## Install
