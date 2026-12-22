@@ -22,6 +22,21 @@ jobs:
         run: |
           v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
           [ "v$v" = "${GITHUB_REF_NAME}" ] || { echo "tag ${GITHUB_REF_NAME} != v$v"; exit 1; }
+      - name: Check the release entry in CHANGELOG.md
+        run: |
+          # Match the exact bracketed tag, including any prerelease suffix.
+          if ! awk -v tag="$GITHUB_REF_NAME" '
+            /^##[[:space:]]/ {
+              selected = index($0, "## [" tag "]") == 1
+              if (selected) entries++
+              next
+            }
+            selected && /^[[:space:]]*[^#[:space:]]/ { body = 1 }
+            END { exit !(entries == 1 && body) }
+          ' CHANGELOG.md; then
+            echo "::error file=CHANGELOG.md::Add one ## [$GITHUB_REF_NAME] section with release notes before tagging."
+            exit 1
+          fi
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test --workspace --locked
       - run: cargo package --workspace --locked

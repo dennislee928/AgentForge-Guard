@@ -251,6 +251,7 @@ Users install a released binary without cloning the repository. Go users use the
 
 - [x] **T14.12** Prepare `1.0.0-rc.6`: update workspace, lockfile and installation examples for the merged integrity/test improvements, preserve release-candidate status, and pass local release checks. Fmt, clippy, 187 Rust tests, cargo-deny, 18 npm tests and verification of all five packaged crates passed.
 - [ ] **T14.13** Publish `1.0.0-rc.6`: tag the exact commit after CI and Security pass; verify GitHub artifacts, npm signatures/attestations, package self-tests, host launcher version and crates.io publication. Request fresh Socket package reports after publication and distinguish pending scans from completed findings.
+- [x] **Release notes check** Before tagging an afg release, add one `## [vX.Y.Z]` section to `CHANGELOG.md` with the exact tag, including any prerelease suffix. Summarize the changes and upgrade impact. The release job checks for a single nonempty entry. Reviewers check the content. The n8n integration maintains its own `RELEASE.md`.
 
 ## Milestone v1.1 — Security Validation & Adoption
 
