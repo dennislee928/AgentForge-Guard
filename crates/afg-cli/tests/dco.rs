@@ -10,6 +10,7 @@ fn git(repo: &Path, args: &[&str]) {
     let status = Command::new("git")
         .current_dir(repo)
         .args(["-c", "commit.gpgsign=false"])
+        .args(["-c", "core.hooksPath=/dev/null"])
         .args(args)
         .env("GIT_COMMITTER_NAME", "Test")
         .env("GIT_COMMITTER_EMAIL", "test@example.com")
@@ -26,7 +27,7 @@ fn accepts(author: &str, message: &str) -> bool {
     let author = format!("--author=Test <{author}>");
     let base = ["commit", "--quiet", "--allow-empty", "-m", "base", &author];
     git(repo, &base);
-    git(repo, &["tag", "base"]);
+    git(repo, &["tag", "--no-sign", "base"]);
     let change = ["commit", "--quiet", "--allow-empty", "-m", message, &author];
     git(repo, &change);
     let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../scripts/check-dco.sh");
@@ -47,6 +48,8 @@ fn requires_the_authors_sign_off() {
     assert!(!accepts("other@example.com", signed));
     let in_body = "change\n\nSigned-off-by: Test <dev@example.com>\n\nmore text";
     assert!(!accepts("dev@example.com", in_body));
+    let mentioned = "change\n\nSigned-off-by: Other <other@example.com> (not <dev@example.com>)";
+    assert!(!accepts("dev@example.com", mentioned));
 }
 
 #[test]

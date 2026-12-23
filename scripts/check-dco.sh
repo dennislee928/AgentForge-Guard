@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fail unless every non-merge commit in BASE..HEAD carries its author's
+# Merge commits are exempt. Fail unless every other commit in BASE..HEAD carries its author's
 # Developer Certificate of Origin sign-off (git commit -s).
 # Usage: check-dco.sh BASE HEAD
 set -eu
@@ -13,7 +13,8 @@ for commit in $commits; do
     email=support@github.com
   fi
   if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$commit" |
-    grep -qiF -- "<$email>"; then
+    sed -n 's/^[^<>]*<\([^<>]*\)>$/\1/p' |
+    grep -qixF -- "$email"; then
     echo "::error::commit $commit has no Signed-off-by for its author; see CONTRIBUTING.md"
     status=1
   fi

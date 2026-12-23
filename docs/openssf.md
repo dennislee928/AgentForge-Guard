@@ -40,13 +40,13 @@ A control without evidence stays Unmet.
 | BR-02.01 | Unique release version | Semantic version tags |
 | BR-04.01 | Release change log | [CHANGELOG.md](../CHANGELOG.md), enforced by the release workflow |
 | BR-05.01 | Standard dependency tooling | Cargo and pnpm with lockfiles |
-| BR-06.01 | Signed releases | Sigstore bundles and a signed `SHA256SUMS` |
+| BR-06.01 | Signed releases | Sigstore bundles and a signed `SHA256SUMS`; the n8n release signs its `SHA256SUMS` |
 | DO-06.01 | Dependency selection and tracking | [CONTRIBUTING.md](../CONTRIBUTING.md#dependencies) |
 | DO-07.01 | Build instructions | [README](../README.md#development) |
 | GV-01.01 | Members with access listed | [GOVERNANCE.md](../GOVERNANCE.md) |
 | GV-01.02 | Roles documented | [GOVERNANCE.md](../GOVERNANCE.md) |
 | GV-03.02 | Contribution requirements | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| LE-01.01 | Contributor authorization per commit | DCO sign-off, checked by `.github/workflows/dco.yml` |
+| LE-01.01 | Contributor authorization per commit | DCO sign-off on every non-merge commit, checked by `.github/workflows/dco.yml`, a required check on `main` |
 | QA-03.01 | Status checks before merge | Branch protection on `main` |
 | QA-06.01 | Automated tests before acceptance | `.github/workflows/ci.yml` |
 | SA-01.01 | Actors and actions | [Threat model](threat-model.md) |

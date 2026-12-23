@@ -35,7 +35,7 @@ scripts/ci-demos.sh target/debug/afg    # README demos
 
 ## Sign-off (DCO)
 
-Every commit must be signed off under the
+Every commit except merge commits must be signed off under the
 [Developer Certificate of Origin](https://developercertificate.org/):
 
 ```sh
