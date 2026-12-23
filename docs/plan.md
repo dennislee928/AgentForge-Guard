@@ -351,7 +351,7 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 - [ ] **T20.2** Disclosure timeframe in `SECURITY.md`; provenance files on release assets.
 
 ### Phase 21 — Baseline Level 2
-- [ ] **T21.1** Governance, roles, DCO check, dependency policy, build instructions.
+- [x] **T21.1** Governance, roles, DCO check, dependency policy, build instructions.
 - [ ] **T21.2** Design, interface and security-assessment docs; advisory process.
 
 ### Phase 22 — Silver

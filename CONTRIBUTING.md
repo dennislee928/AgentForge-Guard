@@ -33,6 +33,27 @@ scripts/ci-demos.sh target/debug/afg    # README demos
   - `AFG_BLESS=1 cargo test -p afg-core schema` regenerates `agentforge.schema.json`.
   - `afg init --force --dir examples/polyglot-monorepo` regenerates the example policy.
 
+## Sign-off (DCO)
+
+Every commit must be signed off under the
+[Developer Certificate of Origin](https://developercertificate.org/):
+
+```sh
+git commit -s
+```
+
+The `Signed-off-by` line, with the commit author's email, states that you have
+the right to submit the change under the project license. CI checks it.
+
+## Dependencies
+
+- **Selecting:** add a dependency only when the standard library or an existing
+  dependency cannot do the job. It must come from crates.io or npm, have a
+  license allowed by `deny.toml`, and be maintained.
+- **Obtaining:** through Cargo, pnpm or npm, with the lockfile committed.
+- **Tracking:** Dependabot proposes updates; cargo-deny, cargo-audit and
+  OSV-Scanner check for known vulnerabilities in CI.
+
 ## License
 
 By contributing, you agree that your contributions are dual-licensed under
