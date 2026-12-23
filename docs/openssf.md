@@ -7,10 +7,10 @@ A control without evidence stays Unmet.
 
 | Control | Requirement | Evidence |
 |---|---|---|
-| AC-01.01 | MFA for sensitive access | Owner attestation required |
+| AC-01.01 | MFA for sensitive access | The owner confirmed on 2026-12-23 that MFA is enabled |
 | AC-02.01 | Least privilege for new collaborators | GitHub requires an explicit invitation; a personal repository grants no access by default |
-| AC-03.01 | No direct commits to the primary branch | Pending: branch protection on `main` |
-| AC-03.02 | Primary branch protected from deletion | Pending: branch protection on `main` |
+| AC-03.01 | No direct commits to the primary branch | `main` requires a pull request, administrators included |
+| AC-03.02 | Primary branch protected from deletion | `main` blocks deletion and force pushes |
 | BR-01.01 | CI metadata is sanitized | `crates/afg-cli/tests/workflow_security.rs` |
 | BR-01.03 | Untrusted code gets no CI credentials | No `pull_request_target` or `workflow_run` triggers; publishing secrets are used only on tags and manual runs |
 | BR-03.01 | Official URIs use encrypted channels | Repository, registries and release links are HTTPS |
