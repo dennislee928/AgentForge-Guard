@@ -77,6 +77,7 @@ dependencies = [
  "predicates",
  "serde",
  "serde_json",
+ "serde_norway",
  "sha2",
  "tar",
  "tempfile",

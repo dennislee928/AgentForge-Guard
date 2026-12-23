@@ -38,6 +38,7 @@ toml = "1.2.1"
 assert_cmd = "2.2.2"
 base64 = "0.23.1"
 predicates = "3.1.4"
+serde_norway = "0.9.42"
 tar = "0.4.46"
 tempfile = "3.27.0"
 tower = { version = "0.5.3", features = ["util"] }

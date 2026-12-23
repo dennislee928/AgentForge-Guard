@@ -40,11 +40,14 @@ runs:
       working-directory: ${{ inputs.working-directory }}
       env:
         AFG_NO_TTY: "1"
+        # Inputs reach the shell as data, never as script text.
+        AFG_WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        AFG_SARIF_FILE: ${{ inputs.sarif-file }}
       run: |
         export PATH="${RUNNER_TEMP}/afg/bin:${PATH}"
-        afg audit report --format sarif --output "${{ inputs.sarif-file }}"
+        afg audit report --format sarif --output "${AFG_SARIF_FILE}"
         afg audit report --format json
-        echo "sarif-file=${{ inputs.working-directory }}/${{ inputs.sarif-file }}" >> "${GITHUB_OUTPUT}"
+        echo "sarif-file=${AFG_WORKING_DIRECTORY}/${AFG_SARIF_FILE}" >> "${GITHUB_OUTPUT}"
     - name: Upload SARIF
       if: inputs.upload-sarif == 'true'
       uses: github/codeql-action/upload-sarif@v4

@@ -6,7 +6,8 @@ so we take bypasses seriously.
 ## Reporting a vulnerability
 
 **Please do not open a public issue.** Use GitHub's private vulnerability
-reporting ("Report a vulnerability" on the Security tab). Include:
+reporting: [report a vulnerability](https://github.com/dennislee928/AgentForge-Guard/security/advisories/new).
+Include:
 
 - the afg version (`afg --version`), the OS and the Docker version;
 - the policy, or a minimal policy that reproduces the problem;
