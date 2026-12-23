@@ -352,7 +352,7 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 
 ### Phase 21 — Baseline Level 2
 - [x] **T21.1** Governance, roles, DCO check, dependency policy, build instructions.
-- [ ] **T21.2** Design, interface and security-assessment docs; advisory process.
+- [x] **T21.2** Design, interface and security-assessment docs; advisory process.
 
 ### Phase 22 — Silver
 - [ ] **T22.1** Code of conduct, roadmap, coding standards, assurance case, release verification.

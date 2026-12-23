@@ -16,6 +16,16 @@ Include:
 
 We aim to acknowledge reports within 3 business days.
 
+## Disclosure and advisories
+
+We coordinate disclosure with the reporter. We aim to fix critical and high
+severity vulnerabilities within 14 days of confirming them, and medium severity
+within 60 days. Once a fix is released, we publish a
+[GitHub security advisory](https://github.com/dennislee928/AgentForge-Guard/security/advisories)
+with the affected and fixed versions, request a CVE where it applies, note it in
+[CHANGELOG.md](CHANGELOG.md) and credit the reporter unless they ask us not to.
+Please allow up to 90 days before disclosing on your own.
+
 ## In scope
 
 - Policy bypasses: a command classified as `allow` (or run locally) when it should be denied, routed or approval-gated.
@@ -41,4 +51,5 @@ declared production-ready without it.
 
 ## Supported versions
 
-During pre-alpha, only the latest `main` receives fixes.
+Only the latest release and `main` receive security fixes. Older releases
+stop receiving them as soon as a newer release is published.
