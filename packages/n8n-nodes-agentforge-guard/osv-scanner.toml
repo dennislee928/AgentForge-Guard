@@ -40,3 +40,39 @@ reason = "uuid 10.0.0 is nested under LangChain packages pulled in by n8n-workfl
 [[IgnoredVulns]]
 id = "GHSA-mrhx-c7xc-m3w5"
 reason = "n8n-workflow 3.6.2 still peers zod 3.25.76; forcing zod 4 breaks community-node lint."
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+reason = "css-what 7.0.0: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+reason = "css-what 7.0.0: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+reason = "css-what 7.0.0: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+reason = "domutils 3.2.2: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+reason = "domutils 3.2.2: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+reason = "domutils 3.2.2: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+reason = "domutils 3.2.2: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+reason = "domutils 3.2.2: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+reason = "domutils 3.2.2: dev-only, via @n8n/eslint-plugin-community-nodes > css-select; used to lint this package, never shipped."
