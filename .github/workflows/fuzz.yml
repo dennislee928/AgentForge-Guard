@@ -16,14 +16,16 @@ jobs:
       matrix:
         target: [normalize_evaluate, shell_split, policy_parse]
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@nightly
-      - run: cargo install cargo-fuzz --locked
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31  # nightly
+        with:
+          toolchain: nightly
+      - run: cargo install cargo-fuzz --version 0.13.2 --locked
       # The workspace pins stable, but cargo-fuzz needs nightly for -Zsanitizer.
       - run: cargo +nightly fuzz run ${{ matrix.target }} -- -max_total_time=600
         working-directory: fuzz
       - if: failure()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
         with:
           name: fuzz-artifacts-${{ matrix.target }}
           path: fuzz/artifacts/

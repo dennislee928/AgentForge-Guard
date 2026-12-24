@@ -117,3 +117,40 @@ fn ci_scripts_do_not_interpolate_untrusted_values() {
         assert!(scripts.is_empty(), "{}: {scripts:?}", file.display());
     }
 }
+
+/// Every `uses:` in `node` that is not a local path or pinned to a commit.
+fn unpinned(node: &Value, found: &mut Vec<String>) {
+    match node {
+        Value::Mapping(map) => {
+            for (key, value) in map {
+                match value.as_str() {
+                    Some(action) if key.as_str() == Some("uses") => {
+                        let pinned = action.starts_with("./")
+                            || action.rsplit_once('@').is_some_and(|(_, commit)| {
+                                commit.len() == 40 && commit.chars().all(|c| c.is_ascii_hexdigit())
+                            });
+                        if !pinned {
+                            found.push(action.to_owned());
+                        }
+                    }
+                    _ => unpinned(value, found),
+                }
+            }
+        }
+        Value::Sequence(items) => items.iter().for_each(|item| unpinned(item, found)),
+        _ => {}
+    }
+}
+
+#[test]
+fn actions_are_pinned_to_commits() {
+    for file in ci_definitions() {
+        let yaml = std::fs::read_to_string(&file).expect("readable CI definition");
+        let mut found = Vec::new();
+        unpinned(
+            &serde_norway::from_str(&yaml).expect("valid YAML"),
+            &mut found,
+        );
+        assert!(found.is_empty(), "{}: {found:?}", file.display());
+    }
+}

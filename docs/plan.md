@@ -347,8 +347,8 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 - [x] **T19.3** Protect `main` (PR and checks required, no force-push or deletion), confirm MFA, save the badge answers.
 
 ### Phase 20 — Scorecard 8.0+
-- [ ] **T20.1** Pin actions and CI-installed tools.
-- [ ] **T20.2** Disclosure timeframe in `SECURITY.md`; provenance files on release assets.
+- [x] **T20.1** Pin actions and CI-installed tools.
+- [x] **T20.2** Disclosure timeframe in `SECURITY.md`; provenance files on release assets.
 
 ### Phase 21 — Baseline Level 2
 - [x] **T21.1** Governance, roles, DCO check, dependency policy, build instructions.
