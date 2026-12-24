@@ -55,3 +55,23 @@ A control without evidence stays Unmet.
 | VM-01.01 | Disclosure policy with timeframe | [SECURITY.md](../SECURITY.md#disclosure-and-advisories) |
 | VM-03.01 | Private reporting | [SECURITY.md](../SECURITY.md#reporting-a-vulnerability) |
 | VM-04.01 | Vulnerability data published | [SECURITY.md](../SECURITY.md#disclosure-and-advisories) |
+
+## OSPS Baseline v2026.08.28, Level 3
+
+| Control | Evidence |
+|---|---|
+| AC-04.02 | Jobs declare only the permissions they use |
+| BR-01.04 | Manual workflow inputs are validated and passed through `env` |
+| BR-02.02 | Release asset names carry the version tag |
+| BR-07.02 | [Secrets and credentials](../GOVERNANCE.md#secrets-and-credentials) |
+| DO-03.01, DO-03.02 | [Verifying a release](../VERIFYING.md) |
+| DO-04.01, DO-05.01 | [Supported versions](../SECURITY.md#supported-versions) |
+| GV-04.01 | [Changing access](../GOVERNANCE.md#changing-access) |
+| QA-02.02 | CycloneDX SBOM in each release |
+| QA-04.02 | Not applicable: one repository |
+| QA-06.02, QA-06.03 | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| QA-07.01 | Pending: non-author approval on `main` |
+| SA-03.02 | [Threat model](threat-model.md) |
+| VM-04.02 | [openvex.json](../openvex.json) |
+| VM-05.01, VM-05.02, VM-06.01 | [Scanning policy](../SECURITY.md#dependency-and-code-scanning-policy) |
+| VM-05.03, VM-06.02 | Pending: scanner checks that block merges |

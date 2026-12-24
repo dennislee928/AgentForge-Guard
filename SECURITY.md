@@ -51,5 +51,29 @@ declared production-ready without it.
 
 ## Supported versions
 
-Only the latest release and `main` receive security fixes. Older releases
-stop receiving them as soon as a newer release is published.
+| Version | Security fixes |
+|---|---|
+| Latest release, and `main` | Yes |
+| Any older release | No |
+
+**Scope and duration:** a release is supported from its publication until the
+next release is published. **End of support:** at that moment it stops
+receiving security updates, without further notice; upgrade to the latest
+release. [CHANGELOG.md](CHANGELOG.md) records upgrade impact.
+
+To check a download, see [VERIFYING.md](VERIFYING.md).
+
+## Dependency and code scanning policy
+
+| Finding | Threshold |
+|---|---|
+| Known vulnerability in a dependency (SCA) | None unaddressed at merge or release: upgrade, or record why it does not apply |
+| Malicious dependency | Never accepted |
+| License not allowed by `deny.toml` | Blocks the change |
+| Static analysis (SAST), critical or high | Fixed, or dismissed with a written reason, before merge |
+| Static analysis, medium | Fixed or dismissed within 60 days |
+
+"Addressed" means upgraded, or listed with a reason in the scanner's ignore
+file and, for vulnerabilities, stated in [openvex.json](openvex.json). CI
+checks dependencies on every pull request, and the release workflow runs
+cargo-deny before building.
