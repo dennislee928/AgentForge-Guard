@@ -361,7 +361,8 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 
 ### Phase 23 — Baseline Level 3
 - [x] **T23.1** Verification, support, scanning, secrets and collaborator policies; VEX; release dependency gate.
-- [ ] **T23.2** Block on scanner violations in branch settings, resolve open CodeQL alerts, require non-author approval.
+- [x] **T23.2** Block on scanner violations in branch settings and resolve open CodeQL alerts.
+- [ ] **T23.3** Require non-author approval once the backup maintainer has agreed to review.
 
 ## Verification
 

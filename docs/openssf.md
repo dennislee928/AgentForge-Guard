@@ -74,4 +74,5 @@ A control without evidence stays Unmet.
 | SA-03.02 | [Threat model](threat-model.md) |
 | VM-04.02 | [openvex.json](../openvex.json) |
 | VM-05.01, VM-05.02, VM-06.01 | [Scanning policy](../SECURITY.md#dependency-and-code-scanning-policy) |
-| VM-05.03, VM-06.02 | Pending: scanner checks that block merges |
+| VM-05.03 | cargo-deny and OSV-Scanner are required checks on `main` |
+| VM-06.02 | A ruleset blocks merges on CodeQL errors and high or higher security alerts |
