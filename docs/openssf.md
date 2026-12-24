@@ -31,3 +31,27 @@ A control without evidence stays Unmet.
 | QA-05.01 | No generated executables in version control | No binary files are tracked |
 | QA-05.02 | No unreviewable binaries in version control | No binary files are tracked |
 | VM-02.01 | Security contacts | [SECURITY.md](../SECURITY.md) |
+
+## OSPS Baseline v2026.08.28, Level 2
+
+| Control | Requirement | Evidence |
+|---|---|---|
+| AC-04.01 | CI permissions default to lowest | Workflows declare read-only permissions and raise them per job |
+| BR-02.01 | Unique release version | Semantic version tags |
+| BR-04.01 | Release change log | [CHANGELOG.md](../CHANGELOG.md), enforced by the release workflow |
+| BR-05.01 | Standard dependency tooling | Cargo and pnpm with lockfiles |
+| BR-06.01 | Signed releases | Sigstore bundles and a signed `SHA256SUMS`; the n8n release signs its `SHA256SUMS` |
+| DO-06.01 | Dependency selection and tracking | [CONTRIBUTING.md](../CONTRIBUTING.md#dependencies) |
+| DO-07.01 | Build instructions | [README](../README.md#development) |
+| GV-01.01 | Members with access listed | [GOVERNANCE.md](../GOVERNANCE.md) |
+| GV-01.02 | Roles documented | [GOVERNANCE.md](../GOVERNANCE.md) |
+| GV-03.02 | Contribution requirements | [CONTRIBUTING.md](../CONTRIBUTING.md) |
+| LE-01.01 | Contributor authorization per commit | DCO sign-off on every non-merge commit, checked by `.github/workflows/dco.yml`, a required check on `main` |
+| QA-03.01 | Status checks before merge | Branch protection on `main` |
+| QA-06.01 | Automated tests before acceptance | `.github/workflows/ci.yml` |
+| SA-01.01 | Actors and actions | [Threat model](threat-model.md) |
+| SA-02.01 | External interfaces | [README](../README.md#command-reference), [policy reference](policy-reference.md) |
+| SA-03.01 | Security assessment | [Threat model](threat-model.md) |
+| VM-01.01 | Disclosure policy with timeframe | [SECURITY.md](../SECURITY.md#disclosure-and-advisories) |
+| VM-03.01 | Private reporting | [SECURITY.md](../SECURITY.md#reporting-a-vulnerability) |
+| VM-04.01 | Vulnerability data published | [SECURITY.md](../SECURITY.md#disclosure-and-advisories) |
