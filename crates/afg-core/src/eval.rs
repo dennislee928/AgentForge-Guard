@@ -209,7 +209,8 @@ impl Engine {
     /// - Each simple command is evaluated separately, and the most severe
     ///   decision wins.
     /// - `cd <dir>` changes the working directory for the commands that
-    ///   follow; the target is checked against the protected paths.
+    ///   follow; the target is checked against the protected paths. A string
+    ///   with nothing but `cd` is judged like any other command.
     /// - A string the tokenizer cannot analyze is evaluated as the opaque
     ///   program `sh -c <string>`.
     pub fn evaluate_shell(
@@ -245,6 +246,7 @@ impl Engine {
         };
         let mut cwd = cwd.to_path_buf();
         let mut decisions = Vec::new();
+        let mut changes_of_directory = Vec::new();
         for argv in parts {
             if argv[0] == "cd" {
                 match argv.get(1) {
@@ -264,6 +266,7 @@ impl Engine {
                             ));
                             break;
                         }
+                        changes_of_directory.push((argv.clone(), cwd.clone()));
                         cwd = crate::paths::lexical_normalize(&cwd.join(dir));
                         continue;
                     }
@@ -290,6 +293,18 @@ impl Engine {
                 cwd: &cwd,
                 path_env,
                 requested_backend: None,
+            }));
+        }
+        // A `cd` is context for the commands after it. With none, judge it like
+        // any other argv, so a command string is never allowed for being empty.
+        if decisions.is_empty() {
+            decisions.extend(changes_of_directory.iter().map(|(argv, cwd)| {
+                self.evaluate(&EvalRequest {
+                    argv,
+                    cwd,
+                    path_env,
+                    requested_backend: None,
+                })
             }));
         }
         let effect = decisions
@@ -610,6 +625,15 @@ rules:
     fn shell(src: &str) -> ShellDecision {
         let cwd = std::env::temp_dir();
         engine(POLICY).evaluate_shell(src, &cwd, None)
+    }
+
+    #[test]
+    fn a_string_of_only_cd_is_judged_like_its_argv() {
+        for src in ["cd sub", "cd delete", "cd a && cd b"] {
+            let d = shell(src);
+            assert_eq!(d.effect, Effect::Deny, "{src}");
+            assert_eq!(d.decisive().unwrap().rule_id, builtin::FALLBACK, "{src}");
+        }
     }
 
     #[test]
