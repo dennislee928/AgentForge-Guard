@@ -34,3 +34,17 @@ behavior changes need tests that show the old and new decision.
 
 Access is granted by explicit invitation with the least privilege the role
 needs, and removed when the role ends. This file is updated in the same change.
+
+Before anyone receives write access or more, the owner reviews who they are,
+why they need it, that their GitHub account uses multi-factor authentication,
+and the least role that suffices. The decision is recorded in this file.
+
+## Secrets and credentials
+
+- **What exists:** registry publishing tokens (`CARGO_REGISTRY_TOKEN`,
+  `NPM_TOKEN`) and GitHub's per-run token. Release signing is keyless.
+- **Storage:** GitHub Actions secrets only, never in the repository. Secret
+  scanning with push protection is enabled.
+- **Access:** only publishing jobs read registry tokens; the owner manages them.
+- **Rotation:** at least yearly, when someone with access leaves, and at once on
+  suspected exposure, revoking the old value first.

@@ -37,6 +37,8 @@ jobs:
             echo "::error file=CHANGELOG.md::Add one ## [$GITHUB_REF_NAME] section with release notes before tagging."
             exit 1
           fi
+      - name: Dependency policy (advisories, licenses, sources)
+        uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa  # v2
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test --workspace --locked
       - run: cargo package --workspace --locked

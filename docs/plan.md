@@ -356,8 +356,12 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 
 ### Phase 22 — Silver
 - [x] **T22.1** Code of conduct, roadmap, coding standards, assurance case, release verification.
-- [ ] **T22.2** Statement coverage of at least 80%, measured in CI.
+- [x] **T22.2** Statement coverage of at least 80%, measured in CI.
 - [ ] **T22.3** Reproducible build check; access continuity (needs a second trusted person).
+
+### Phase 23 — Baseline Level 3
+- [x] **T23.1** Verification, support, scanning, secrets and collaborator policies; VEX; release dependency gate.
+- [ ] **T23.2** Block on scanner violations in branch settings, resolve open CodeQL alerts, require non-author approval.
 
 ## Verification
 
