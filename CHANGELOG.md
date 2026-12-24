@@ -2,6 +2,16 @@
 
 These notes cover the initial source snapshot and the 1.0.0 release candidates. Dates are in UTC. The release candidates are intended for evaluation. See the [security policy](SECURITY.md) for review status and reporting instructions.
 
+## [v1.0.0-rc.7](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.7) · 2026-12-24
+
+`afg gateway` serves an authenticated HTTP API that only evaluates commands, for workflow integrations such as the n8n community node. It listens on loopback by default and needs the hash of the policy the operator reviewed.
+
+The composite GitHub Action now passes its inputs to the shell through environment variables, so an input can no longer be run as script text. Actions, release tools and the Cloudflare adapter base image are pinned. Releases add the build provenance bundle as an `.intoto.jsonl` asset and run the dependency policy check before building.
+
+This release also adds documentation on release verification, security support, governance and the assurance case, and an OpenVEX file for advisories in development dependencies.
+
+**Upgrade impact.** A shell command string that only changes directory, such as `cd web`, is now judged like the same command given as arguments. The default policy denies it, where earlier candidates allowed it.
+
 ## [v1.0.0-rc.6](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.6) · 2026-11-22
 
 The npm launcher now checks the installed executable against its platform package manifest before starting. It verifies the package identity, version, target, path and SHA-256 digest. All six npm packages include runnable self-tests.
