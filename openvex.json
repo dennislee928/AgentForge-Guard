@@ -3,7 +3,7 @@
   "@id": "https://github.com/dennislee928/AgentForge-Guard/blob/main/openvex.json",
   "author": "AgentForge Guard maintainers",
   "timestamp": "2026-12-24T00:00:00Z",
-  "version": 1,
+  "version": 2,
   "statements": [
     {
       "vulnerability": {
@@ -19,9 +19,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "css-what is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -37,9 +36,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "glob is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -55,9 +53,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "domutils is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -73,9 +70,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "css-what is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -91,9 +87,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "domutils is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -109,9 +104,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "domutils is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -127,9 +121,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "css-what is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -145,9 +138,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "minimatch is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -163,9 +155,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "domutils is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -181,9 +172,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "minimatch is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -199,9 +189,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "domutils is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -217,9 +206,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "domutils is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -235,9 +223,8 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "semver is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     },
     {
       "vulnerability": {
@@ -253,9 +240,9 @@
           ]
         }
       ],
-      "status": "not_affected",
-      "justification": "component_not_present",
-      "impact_statement": "uuid is a development dependency used to build and lint the package. The published package does not contain it."
+      "status": "fixed",
+      "status_notes": "The development lockfile no longer contains the affected version (package.json overrides)."
     }
-  ]
+  ],
+  "last_updated": "2026-12-24T00:00:00Z"
 }
