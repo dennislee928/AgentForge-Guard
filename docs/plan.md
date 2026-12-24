@@ -355,7 +355,7 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 - [x] **T21.2** Design, interface and security-assessment docs; advisory process.
 
 ### Phase 22 — Silver
-- [ ] **T22.1** Code of conduct, roadmap, coding standards, assurance case, release verification.
+- [x] **T22.1** Code of conduct, roadmap, coding standards, assurance case, release verification.
 - [ ] **T22.2** Statement coverage of at least 80%, measured in CI.
 - [ ] **T22.3** Reproducible build check; access continuity (needs a second trusted person).
 

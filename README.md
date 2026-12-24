@@ -304,6 +304,8 @@ The repository includes three demos that run in CI on every pull request ([scrip
 
 ## Documentation
 
+See also the [roadmap](ROADMAP.md), [assurance case](ASSURANCE.md), [governance](GOVERNANCE.md) and [code of conduct](CODE_OF_CONDUCT.md).
+
 | Document | Contents |
 |---|---|
 | [docs/policy-reference.md](docs/policy-reference.md) | Every field of `agentforge.yaml` |
