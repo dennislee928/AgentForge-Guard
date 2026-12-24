@@ -5,12 +5,20 @@
 | Member | Role | Access |
 |---|---|---|
 | [@dennislee928](https://github.com/dennislee928) | Owner and maintainer | Repository administration, Actions secrets, releases, package publishing, private vulnerability reports |
+| [@sadoteddy](https://github.com/sadoteddy) | Backup maintainer | Repository write access: issues, pull requests, version tags |
 
-Nobody else has access. There is no second maintainer yet, so the project
-cannot currently continue without its owner.
+## Continuity
+
+If the owner is unavailable, the backup maintainer can manage issues, merge
+pull requests that pass the required checks, and push a version tag, which runs
+the release workflow.
+
+Not yet covered: the backup maintainer cannot change repository settings or
+replace Actions secrets, and does not yet have package registry ownership.
 
 ## Roles and responsibilities
 
+- **Backup maintainer:** keeps the project running when the owner cannot.
 - **Maintainer:** reviews and merges pull requests, cuts releases, handles
   vulnerability reports, manages access and dependencies.
 - **Contributor:** anyone who opens an issue or pull request. Contributors
