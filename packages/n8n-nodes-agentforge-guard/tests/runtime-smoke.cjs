@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT
+
 // Explicit full-runtime gate: npm test -- tests/runtime-smoke.cjs
 // Requires AFG_N8N_BINARY pointing to a separately installed, pinned n8n runtime.
 const { test } = require('node:test');

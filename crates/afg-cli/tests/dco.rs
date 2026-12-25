@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Every non-merge commit in a pull request must carry the author's DCO
 //! sign-off (`scripts/check-dco.sh`, run by `.github/workflows/dco.yml`).
 

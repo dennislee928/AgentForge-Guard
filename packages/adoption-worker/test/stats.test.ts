@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 import { describe, expect, it } from "vitest";
 import { parsePackages, rangeUrl, renderHtml, summarize, totals } from "../src/stats";
 

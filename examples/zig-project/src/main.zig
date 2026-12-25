@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 const std = @import("std");
 
 pub fn add(a: i32, b: i32) i32 {

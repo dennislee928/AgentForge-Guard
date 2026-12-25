@@ -1,4 +1,9 @@
 #![no_main]
+
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Arbitrary argv → evaluate never panics, and argv with shell syntax or
 //! control characters is never allowed.
 use std::sync::OnceLock;

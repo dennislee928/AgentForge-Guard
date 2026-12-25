@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `afg init`: write agentforge.yaml from a built-in policy plus rules for
 //! the commands that detection found.
 //!

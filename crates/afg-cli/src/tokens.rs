@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Out-of-band approval tokens (T7.4).
 //!
 //! 1. When a `require-approval` decision can't be approved at a terminal,

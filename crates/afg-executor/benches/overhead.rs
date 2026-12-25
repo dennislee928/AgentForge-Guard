@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Executor overhead benchmark (T12.1). Run with: cargo bench -p afg-executor
 //! It compares spawning `/usr/bin/true` directly with spawning it through
 //! LocalExecutor (cleared env, pinning, capture, process-group kill), and

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `afg hook claude-pretool`: Claude Code PreToolUse integration
 //! (integration mode; docs/security-boundaries.md).
 //!

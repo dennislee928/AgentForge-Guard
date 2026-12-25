@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Command normalization (ADR 0003).
 //!
 //! The normalizer turns a raw argv into the command that will actually run:

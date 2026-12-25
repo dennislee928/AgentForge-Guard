@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Policy-evaluation benchmark (T12.1). Run with: cargo bench -p afg-core
 //! It uses std timing (no harness dependency) and reports the median of
 //! several rounds, in nanoseconds per evaluation.

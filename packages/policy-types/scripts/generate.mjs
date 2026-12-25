@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 // Generate src/policy.ts from ../../agentforge.schema.json.
 // With --check, fail if the committed file differs (CI drift check, T11.1).
 import { readFile, writeFile } from "node:fs/promises";

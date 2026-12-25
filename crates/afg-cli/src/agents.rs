@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `afg agents sync`: generate agent configuration from the policy.
 //!
 //! Everything this writes is defense in depth for *integration mode*. Only

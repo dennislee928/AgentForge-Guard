@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Contract tests for the Cloudflare executor against a mock Worker that
 //! applies the real Worker's checks (T11.5).
 

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Every advisory a scanner is told to ignore must be accounted for in
 //! `openvex.json`, and the VEX document must not outlive the ignore.
 

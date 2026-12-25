@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Data-driven language profiles (`crates/afg-detect/language-profiles/*.yaml`).
 //!
 //! A profile names marker files (exact names or `*` globs), optional traits

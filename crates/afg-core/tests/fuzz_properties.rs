@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Stable, property-based versions of the cargo-fuzz targets in fuzz/
 //! (T13.1). They run in the normal test suite; the libFuzzer targets run
 //! weekly in CI on nightly.

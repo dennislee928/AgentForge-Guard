@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Live toolchain tests: the examples' own tests, run through `afg run`.
 //! Each test skips (and says so) when its toolchain is not installed. CI
 //! installs Go and Zig, so the tests run there (T10.5).

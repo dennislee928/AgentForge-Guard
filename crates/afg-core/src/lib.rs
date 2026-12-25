@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Policy schema, normalization and evaluation. This is the only component that makes authorization decisions (ADR 0002).
 
 pub mod builtin;

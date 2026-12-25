@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 // Wire protocol between `afg` (Rust CloudflareExecutor) and this Worker.
 //
 // The Worker makes no policy decisions (ADR 0002). It executes only requests

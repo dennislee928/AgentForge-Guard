@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Runs every case in `tests/policy-fixtures/` and `tests/adversarial/`
 //! against the policy engine.
 

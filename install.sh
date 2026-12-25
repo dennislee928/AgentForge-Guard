@@ -1,4 +1,9 @@
 #!/bin/sh
+
+# SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 # Install the AgentForge Guard CLI (`afg`) from a GitHub Release.
 #
 #   curl -fsSL https://github.com/dennislee928/AgentForge-Guard/releases/latest/download/install.sh | sh

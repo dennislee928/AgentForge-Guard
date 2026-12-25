@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Bounded output capture with hashing and optional forwarding.
 
 use sha2::{Digest, Sha256};
