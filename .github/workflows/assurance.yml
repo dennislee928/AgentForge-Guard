@@ -26,7 +26,25 @@ jobs:
         with:
           tool: cargo-llvm-cov
       # Includes the Docker isolation tests, so executor code is measured.
-      - run: cargo llvm-cov --workspace --locked --summary-only -- --include-ignored
+      - run: cargo llvm-cov --workspace --locked --summary-only --fail-under-lines 90 -- --include-ignored
+        env:
+          AFG_NO_TTY: "1"
+
+  branch-coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31  # nightly
+        with:
+          toolchain: nightly
+          components: llvm-tools-preview
+      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b  # v2
+        with:
+          tool: cargo-llvm-cov
+      # Branch instrumentation needs nightly. Reported only, no threshold yet.
+      - run: cargo +nightly llvm-cov --workspace --locked --branch --summary-only -- --include-ignored
         env:
           AFG_NO_TTY: "1"
 
