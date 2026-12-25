@@ -234,7 +234,8 @@ test('npm tarballs ship only intended files and preserve binaries and entry poin
         '--cache', path.join(root, 'cache'), '--pack-destination', root,
       ], { cwd: dir, encoding: 'utf8' });
       assert.equal(packed.status, 0, packed.stderr);
-      const [info] = JSON.parse(packed.stdout);
+      // npm 12 prints an object keyed by package name; earlier versions an array.
+      const [info] = Object.values(JSON.parse(packed.stdout));
       const platform = name !== 'agentforge-guard';
       const exe = name.includes('win32') ? 'bin/afg.exe' : 'bin/afg';
       const expectedFiles = platform
