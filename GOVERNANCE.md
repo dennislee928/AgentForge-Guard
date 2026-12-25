@@ -6,7 +6,7 @@
 |---|---|---|
 | [@dennislee928](https://github.com/dennislee928) | Owner and maintainer | Repository administration, Actions secrets, releases, package publishing, private vulnerability reports |
 | [@sadoteddy](https://github.com/sadoteddy) | Backup maintainer | Repository write access (issues, pull requests, version tags); crates.io owner of all five crates; npm owner of `agentforge-guard-win32-x64` |
-| [@killinger-dev](https://github.com/killinger-dev) | Backup maintainer | Repository write access (issues, pull requests, version tags). Added 2026-12-25; multi-factor authentication not yet confirmed |
+| [@killinger-dev](https://github.com/killinger-dev) | Backup maintainer | Repository write access (issues, pull requests, version tags). Added 2026-12-25; the owner confirmed multi-factor authentication that day |
 
 ## Continuity
 

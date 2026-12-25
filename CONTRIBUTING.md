@@ -33,6 +33,27 @@ scripts/ci-demos.sh target/debug/afg    # README demos
   - `AFG_BLESS=1 cargo test -p afg-core schema` regenerates `agentforge.schema.json`.
   - `afg init --force --dir examples/polyglot-monorepo` regenerates the example policy.
 
+## Code review
+
+Every pull request needs an approving review from someone with write access other
+than its author, and passing required checks.
+
+**The reviewer checks that:**
+
+- the change does what its description says, and nothing unrelated;
+- new behavior has a test that fails without the change;
+- no deny, adversarial or isolation test is weakened, removed or ignored;
+- authorization decisions stay in `afg-core`, and unclassifiable input still ends
+  in `deny` or `route`;
+- executors gain no implicit shell, inherited environment, Docker socket or `$HOME`
+  mount;
+- no real secret is added, and docs claim only what tests show;
+- new dependencies meet the [dependency rules](#dependencies).
+
+**To be accepted,** review comments are answered or resolved. A change to decision
+or isolation code also states which decisions differ before and after. Automated
+review tools can add findings but do not replace the human approval.
+
 ## Sign-off (DCO)
 
 Every commit except merge commits must be signed off under the
