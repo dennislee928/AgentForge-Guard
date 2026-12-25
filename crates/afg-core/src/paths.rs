@@ -481,3 +481,86 @@ mod tests {
         assert!(f.check(&["cat", "src/secrets.txt"]).is_none());
     }
 }
+
+#[cfg(test)]
+mod expansion_and_matching_tests {
+    use super::*;
+
+    fn protected(home: Option<&Path>, extra: &[&str]) -> ProtectedPaths {
+        let extra: Vec<String> = extra.iter().map(|s| s.to_string()).collect();
+        ProtectedPaths::new(home, Path::new("/work"), &extra)
+    }
+
+    #[test]
+    fn home_expansion() {
+        let home = Path::new("/home/u");
+        assert_eq!(expand_home("~", Some(home)).as_deref(), Some(home));
+        assert_eq!(expand_home("~/a", Some(home)), Some(home.join("a")));
+        assert_eq!(expand_home("~other/a", Some(home)), None);
+        assert_eq!(expand_home("~", None), None);
+        assert_eq!(expand_home("~/a", None), None);
+        assert_eq!(expand_home("a", None), Some(PathBuf::from("a")));
+    }
+
+    #[test]
+    fn extra_entries_are_paths_or_globs() {
+        let p = protected(
+            Some(Path::new("/home/u")),
+            &["secrets/dir", "~/vault", "*.secret"],
+        );
+        let cwd = Path::new("/work");
+        for hit in ["secrets/dir/a", "~/vault/a", "x.secret", "../work/x.secret"] {
+            assert!(p.check_path(Path::new(hit), cwd).is_some(), "{hit}");
+        }
+        assert!(p.check_path(Path::new("src/main.rs"), cwd).is_none());
+        // Without a home directory `~/vault` cannot be expanded and is skipped.
+        let p = protected(None, &["~/vault"]);
+        assert!(p.check_path(Path::new("vault/a"), cwd).is_none());
+    }
+
+    #[test]
+    fn argument_forms_that_can_carry_a_path() {
+        assert_eq!(candidates("--file=.env"), ["--file=.env", ".env"]);
+        assert_eq!(candidates("@.env"), ["@.env", ".env"]);
+        assert_eq!(candidates("host:.env"), ["host:.env", "host", ".env"]);
+        assert_eq!(candidates("-f.env"), ["-f.env", ".env"]);
+        assert_eq!(candidates("a="), ["a="]);
+        assert_eq!(candidates("--long"), ["--long"]);
+        assert_eq!(candidates("-é.env"), ["-é.env"]);
+        assert!(candidates("").is_empty());
+    }
+
+    #[test]
+    fn globs() {
+        for (pattern, name) in [
+            ("*", ""),
+            ("a*c", "abbbc"),
+            ("a**", "a"),
+            ("*.pem", "K.PEM"),
+            ("id_*_x", "id_a_x_x"),
+        ] {
+            assert!(glob_match(pattern, name), "{pattern} {name}");
+        }
+        for (pattern, name) in [("a", "ab"), ("ab", "a"), ("*.pem", "pem"), ("a*c", "ab")] {
+            assert!(!glob_match(pattern, name), "{pattern} {name}");
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn hardlinks_to_unrelated_files_are_allowed_and_relative_dots_resolve() {
+        let dir = std::env::temp_dir().join(format!("afg-hardlink-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let root = dir.canonicalize().unwrap();
+        std::fs::write(root.join("a"), "x").unwrap();
+        std::fs::hard_link(root.join("a"), root.join("b")).unwrap();
+        let p = ProtectedPaths::new(Some(&root), &root, &[]);
+        assert!(p.check_path(Path::new("b"), &root).is_none());
+        assert_eq!(
+            lexical_normalize(Path::new("/a/./b/../c")),
+            Path::new("/a/c")
+        );
+        assert_eq!(canonicalize_existing_prefix(Path::new("")), None);
+        std::fs::remove_dir_all(&root).unwrap();
+    }
+}

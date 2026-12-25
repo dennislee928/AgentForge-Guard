@@ -477,4 +477,48 @@ mod tests {
         assert!(d.iter().any(|l| l.contains("network_access")));
         assert!(!d.iter().any(|l| l.contains("model")));
     }
+
+    #[test]
+    fn section_is_separated_from_existing_text_by_one_blank_line() {
+        for existing in ["", "a\n\n", "a\n", "a"] {
+            let out = upsert_section(Some(existing), "S\n");
+            let prefix = out.strip_suffix("S\n").unwrap();
+            assert!(
+                prefix.is_empty() || prefix == "a\n\n",
+                "{existing:?}: {out:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn non_array_settings_are_replaced_and_empty_text_is_accepted() {
+        let user = r#"{"permissions":{"deny":"x"},"hooks":{"PreToolUse":{}}}"#;
+        let v: Value =
+            serde_json::from_str(&claude_settings(&policy(), Some(user)).unwrap()).unwrap();
+        assert!(v["permissions"]["deny"].is_array());
+        assert!(v["hooks"]["PreToolUse"].is_array());
+        assert!(claude_settings(&policy(), Some("  \n")).is_ok());
+    }
+
+    #[test]
+    fn codex_differences_cover_missing_tables_and_matching_keys() {
+        let want = "a = 1\n[t]\nb = 2\nc = 3\n";
+        assert_eq!(
+            codex_differences("a = 1\n[t]\nb = 2\nc = 4\n", want).unwrap(),
+            ["[t] c = 3"]
+        );
+        let missing = codex_differences("t = 5\n", want).unwrap();
+        assert_eq!(missing.len(), 3, "{missing:?}");
+    }
+
+    #[test]
+    fn rules_that_cannot_be_mirrored_are_skipped() {
+        let mut p = policy();
+        for rule in &mut p.rules {
+            rule.commands = vec![vec!["a/b".into()], vec!["x(".into()], vec!["ok".into()]];
+        }
+        let (deny, ask) = bash_rules(&p);
+        assert_eq!(deny, ["Bash(ok *)"]);
+        assert_eq!(ask, ["Bash(ok *)"]);
+    }
 }
