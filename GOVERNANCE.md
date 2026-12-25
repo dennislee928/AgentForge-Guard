@@ -6,20 +6,21 @@
 |---|---|---|
 | [@dennislee928](https://github.com/dennislee928) | Owner and maintainer | Repository administration, Actions secrets, releases, package publishing, private vulnerability reports |
 | [@sadoteddy](https://github.com/sadoteddy) | Backup maintainer | Repository write access (issues, pull requests, version tags); crates.io owner of all five crates; npm owner of `agentforge-guard-win32-x64` |
+| [@killinger-dev](https://github.com/killinger-dev) | Backup maintainer | Repository write access (issues, pull requests, version tags). Added 2026-12-25; multi-factor authentication not yet confirmed |
 
 ## Continuity
 
-If the owner is unavailable, the backup maintainer can manage issues, push a
-version tag (which runs the release workflow) and manage the published crates.
+Three people have write access, so if any one of them is unavailable the other
+two can still manage issues, approve each other's pull requests, merge them, and
+push a version tag, which runs the release workflow. The backup maintainers can
+do this without the owner.
 
 Not yet covered:
 
-- Merging needs the required checks and an approving review from someone other
-  than the author. With only two people who have write access, neither can
-  merge their own pull request while the other is unavailable.
-- The backup maintainer cannot change repository settings or replace Actions
-  secrets.
-- npm ownership of the other five packages is waiting for the invitations to be
+- Only the owner can change repository settings or replace Actions secrets. If a
+  registry token expires while the owner is unavailable, CI cannot publish.
+  `@sadoteddy` can still manage the published crates directly.
+- npm ownership of five of the six packages is waiting for the invitations to be
   accepted.
 
 ## Roles and responsibilities
