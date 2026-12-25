@@ -21,7 +21,7 @@ use sha2::Sha256;
 
 #[derive(Debug, clap::Args)]
 pub struct GatewayArgs {
-    /// Address behind a TLS proxy when used remotely. Defaults to loopback.
+    /// Loopback address to listen on. Remote clients go through a TLS proxy.
     #[arg(long, default_value = "127.0.0.1:8787")]
     listen: SocketAddr,
     /// Hash of the policy reviewed by the operator (sha256:...).
@@ -199,7 +199,17 @@ fn router(state: Gateway) -> Router {
         .with_state(state)
 }
 
+/// Plain HTTP carries the API key, so it never leaves this machine.
+fn require_loopback(listen: SocketAddr) -> anyhow::Result<()> {
+    ensure!(
+        listen.ip().is_loopback(),
+        "gateway listens on loopback only; for remote clients, put a TLS proxy on this host"
+    );
+    Ok(())
+}
+
 pub async fn run(args: GatewayArgs) -> anyhow::Result<ExitCode> {
+    require_loopback(args.listen)?;
     let key = std::env::var("AFG_GATEWAY_API_KEY").context("AFG_GATEWAY_API_KEY is required")?;
     ensure!(
         valid_key(&key),
@@ -440,6 +450,29 @@ mod tests {
             count >= 140,
             "fixture coverage unexpectedly shrank: {count}"
         );
+    }
+
+    #[test]
+    fn gateway_listens_on_loopback_only() {
+        // The API key travels in a header and the gateway does not speak TLS.
+        for allowed in ["127.0.0.1:8787", "127.8.9.1:0", "[::1]:8787"] {
+            assert!(
+                require_loopback(allowed.parse().unwrap()).is_ok(),
+                "{allowed}"
+            );
+        }
+        for refused in [
+            "0.0.0.0:8787",
+            "[::]:8787",
+            "192.168.1.10:8787",
+            "10.0.0.5:8787",
+            "[::ffff:127.0.0.1]:8787",
+        ] {
+            assert!(
+                require_loopback(refused.parse().unwrap()).is_err(),
+                "{refused}"
+            );
+        }
     }
 
     #[test]
