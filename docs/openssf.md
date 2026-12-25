@@ -70,7 +70,7 @@ A control without evidence stays Unmet.
 | QA-02.02 | CycloneDX SBOM in each release |
 | QA-04.02 | Not applicable: one repository |
 | QA-06.02, QA-06.03 | [CONTRIBUTING.md](../CONTRIBUTING.md) |
-| QA-07.01 | Pending: non-author approval on `main` |
+| QA-07.01 | Branch protection requires one non-author approval; see [Reviews](../GOVERNANCE.md#reviews) |
 | SA-03.02 | [Threat model](threat-model.md) |
 | VM-04.02 | [openvex.json](../openvex.json) |
 | VM-05.01, VM-05.02, VM-06.01 | [Scanning policy](../SECURITY.md#dependency-and-code-scanning-policy) |

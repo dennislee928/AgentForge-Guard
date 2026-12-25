@@ -251,7 +251,7 @@ Users install a released binary without cloning the repository. Go users use the
 
 - [x] **T14.12** Prepare `1.0.0-rc.6`: update workspace, lockfile and installation examples for the merged integrity/test improvements, preserve release-candidate status, and pass local release checks. Fmt, clippy, 187 Rust tests, cargo-deny, 18 npm tests and verification of all five packaged crates passed.
 - [x] **T14.14** Prepare `1.0.0-rc.7`: update the workspace, lockfile, installation examples and release notes.
-- [ ] **T14.15** Publish `1.0.0-rc.7`: tag the exact commit after CI and Security pass; verify artifacts, provenance, signatures and registry versions.
+- [ ] **T14.15** Publish `1.0.0-rc.7`: tag the exact commit after CI and Security pass; verify artifacts, provenance, signatures and registry versions. Published 2026-12-25 from `f49ee28` with registry versions confirmed; signature and provenance verification of downloaded assets is still to do.
 - [ ] **T14.13** Publish `1.0.0-rc.6`: tag the exact commit after CI and Security pass; verify GitHub artifacts, npm signatures/attestations, package self-tests, host launcher version and crates.io publication. Request fresh Socket package reports after publication and distinguish pending scans from completed findings.
 - [x] **Release notes check** Before tagging an afg release, add one `## [vX.Y.Z]` section to `CHANGELOG.md` with the exact tag, including any prerelease suffix. Summarize the changes and upgrade impact. The release job checks for a single nonempty entry. Reviewers check the content. The n8n integration maintains its own `RELEASE.md`.
 
@@ -364,7 +364,7 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 ### Phase 23 — Baseline Level 3
 - [x] **T23.1** Verification, support, scanning, secrets and collaborator policies; VEX; release dependency gate.
 - [x] **T23.2** Block on scanner violations in branch settings and resolve open CodeQL alerts.
-- [ ] **T23.3** Require non-author approval once the backup maintainer has agreed to review.
+- [x] **T23.3** Require non-author approval once the backup maintainer has agreed to review.
 
 ## Verification
 

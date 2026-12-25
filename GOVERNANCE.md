@@ -5,16 +5,22 @@
 | Member | Role | Access |
 |---|---|---|
 | [@dennislee928](https://github.com/dennislee928) | Owner and maintainer | Repository administration, Actions secrets, releases, package publishing, private vulnerability reports |
-| [@sadoteddy](https://github.com/sadoteddy) | Backup maintainer | Repository write access: issues, pull requests, version tags |
+| [@sadoteddy](https://github.com/sadoteddy) | Backup maintainer | Repository write access (issues, pull requests, version tags); crates.io owner of all five crates; npm owner of `agentforge-guard-win32-x64` |
 
 ## Continuity
 
-If the owner is unavailable, the backup maintainer can manage issues, merge
-pull requests that pass the required checks, and push a version tag, which runs
-the release workflow.
+If the owner is unavailable, the backup maintainer can manage issues, push a
+version tag (which runs the release workflow) and manage the published crates.
 
-Not yet covered: the backup maintainer cannot change repository settings or
-replace Actions secrets, and does not yet have package registry ownership.
+Not yet covered:
+
+- Merging needs the required checks and an approving review from someone other
+  than the author. With only two people who have write access, neither can
+  merge their own pull request while the other is unavailable.
+- The backup maintainer cannot change repository settings or replace Actions
+  secrets.
+- npm ownership of the other five packages is waiting for the invitations to be
+  accepted.
 
 ## Roles and responsibilities
 
@@ -29,6 +35,11 @@ replace Actions secrets, and does not yet have package registry ownership.
 The maintainer decides, after discussion in the issue or pull request.
 Significant design changes are recorded as an ADR in `docs/adr/`. Authorization
 behavior changes need tests that show the old and new decision.
+
+## Reviews
+
+Every pull request into `main` needs the required checks and an approving review
+from someone other than its author. This also applies to administrators.
 
 ## Changing access
 
