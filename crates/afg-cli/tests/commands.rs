@@ -70,6 +70,22 @@ impl Project {
         )
     }
 
+    /// Run the PreToolUse hook and require a `deny` whose reason names `why`.
+    fn assert_denied(&self, input: &str, why: &str) {
+        let out = self
+            .afg()
+            .args(["hook", "claude-pretool"])
+            .write_stdin(input.to_owned())
+            .output()
+            .unwrap();
+        assert!(out.status.success());
+        let reply: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+        let hook = &reply["hookSpecificOutput"];
+        assert_eq!(hook["permissionDecision"], "deny", "{reply}");
+        let reason = hook["permissionDecisionReason"].as_str().unwrap();
+        assert!(reason.contains(why), "{reason}");
+    }
+
     fn write(&self, path: &str, content: &str) {
         let path = self.root.join(path);
         std::fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -206,24 +222,20 @@ fn doctor_describes_an_empty_project_and_a_changed_policy() {
 #[test]
 fn pretool_hook_rejects_calls_it_cannot_judge() {
     let p = Project::initialized();
-    let missing = p.hook("claude-pretool", r#"{"tool_name":"Bash","tool_input":{}}"#);
-    assert!(missing.contains("without a command"));
+    p.assert_denied(
+        r#"{"tool_name":"Bash","tool_input":{}}"#,
+        "without a command",
+    );
     let unparseable = serde_json::json!({
         "tool_name": "Bash", "tool_input": {"command": "echo 'open"}, "cwd": p.root
     });
-    assert!(
-        p.hook("claude-pretool", &unparseable.to_string())
-            .contains("\"deny\"")
-    );
+    p.assert_denied(&unparseable.to_string(), "rule `isolated-scripts`");
     let changed = p.read("agentforge.yaml") + "protectedPaths: ['*.secret']\n";
     p.write("agentforge.yaml", &changed);
     let input = serde_json::json!({
         "tool_name": "Bash", "tool_input": {"command": "git status"}, "cwd": p.root
     });
-    assert!(
-        p.hook("claude-pretool", &input.to_string())
-            .contains("failing closed")
-    );
+    p.assert_denied(&input.to_string(), "failing closed");
 }
 
 #[test]
@@ -246,7 +258,7 @@ fn posttool_hook_never_blocks() {
             "{input}"
         );
     }
-    // Outside the project, and a formatter the policy does not allow here.
+    // Outside the project, and a file that does not exist.
     let outside = p.home.join("x.rs");
     std::fs::write(&outside, "fn main() {}\n").unwrap();
     assert!(
@@ -257,4 +269,24 @@ fn posttool_hook_never_blocks() {
         p.hook("claude-posttool-format", &edit(&p.root.join("missing.rs")))
             .contains("formatter skipped")
     );
+}
+
+#[test]
+fn posttool_hook_does_not_run_a_denied_formatter() {
+    let p = Project::initialized();
+    let policy = p.read("agentforge.yaml").replacen(
+        "rules:\n",
+        "rules:\n  - { id: no-rustfmt, effect: deny, commands: [[rustfmt]] }\n",
+        1,
+    );
+    p.write("agentforge.yaml", &policy);
+    p.ok(&["policy", "trust"]);
+    let source = "fn  main( ) {}\n";
+    p.write("main.rs", source);
+    let input = serde_json::json!({
+        "tool_name": "Edit", "tool_input": {"file_path": p.root.join("main.rs")}, "cwd": p.root
+    });
+    let out = p.hook("claude-posttool-format", &input.to_string());
+    assert!(out.contains("by rule `no-rustfmt`"), "{out}");
+    assert_eq!(p.read("main.rs"), source);
 }
