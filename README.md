@@ -16,8 +16,15 @@ Every decision goes into a **redacted audit log**, which you can export as SARIF
 
 **Status:** `1.0.0-rc.7`, a release candidate. It's not production-ready yet, because an independent security review is still pending (see [SECURITY.md](SECURITY.md)). The roadmap is in [docs/plan.md](docs/plan.md).
 
+## Software supply chain security
+
+[![Signed with Sigstore Cosign](https://img.shields.io/badge/Sigstore-Cosign-1f9ce4)](VERIFYING.md)
+[![SLSA build provenance](https://img.shields.io/badge/SLSA-build%20provenance-6f42c1)](VERIFYING.md)
+[![npm provenance](https://img.shields.io/badge/npm-provenance-cb3837?logo=npm)](https://www.npmjs.com/package/agentforge-guard)
+[![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?logo=rust)](Cargo.toml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dennislee928/AgentForge-Guard/badge)](https://scorecard.dev/viewer/?uri=github.com/dennislee928/AgentForge-Guard)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18517/badge)](https://www.bestpractices.dev/projects/18517)
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/18517/baseline)](https://www.bestpractices.dev/projects/18517)
 [![agentforge-guard dependencies](https://deps.rs/crate/agentforge-guard/1.0.0-rc.7/status.svg)](https://deps.rs/crate/agentforge-guard/1.0.0-rc.7)
 [![afg-core dependencies](https://deps.rs/crate/afg-core/1.0.0-rc.7/status.svg)](https://deps.rs/crate/afg-core/1.0.0-rc.7)
 [![afg-detect dependencies](https://deps.rs/crate/afg-detect/1.0.0-rc.7/status.svg)](https://deps.rs/crate/afg-detect/1.0.0-rc.7)
