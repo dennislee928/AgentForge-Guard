@@ -6,5 +6,6 @@ node_modules/
 *.env
 docs/plan.md
 *.txt
+!LICENSES/*.txt
 docs/plan.md
 /docs

@@ -13,6 +13,8 @@ const outUrl = new URL("src/policy.ts", here);
 
 const schema = JSON.parse(await readFile(schemaUrl, "utf8"));
 const banner =
+  "/* SPDX-" + "FileCopyrightText: 2026 Pei-Chen Lee */\n" +
+  "/* SPDX-" + "License-Identifier: MIT OR Apache-2.0 */\n" +
   "/* Generated from agentforge.schema.json by scripts/generate.mjs. Do not edit. */\n" +
   "/* Regenerate: pnpm --filter @agentforge/policy-types generate */";
 const ts = await compile(schema, "Policy", {

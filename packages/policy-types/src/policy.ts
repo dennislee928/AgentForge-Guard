@@ -1,7 +1,5 @@
-// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
-//
-// SPDX-License-Identifier: MIT OR Apache-2.0
-
+/* SPDX-FileCopyrightText: 2026 Pei-Chen Lee */
+/* SPDX-License-Identifier: MIT OR Apache-2.0 */
 /* Generated from agentforge.schema.json by scripts/generate.mjs. Do not edit. */
 /* Regenerate: pnpm --filter @agentforge/policy-types generate */
 
