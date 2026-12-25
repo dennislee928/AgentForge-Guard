@@ -55,9 +55,10 @@ until a release containing the gateway is published. The integration's `0.1.0`
 version is independent of the CLI version.
 
 Use an unprivileged service account, minimal PATH and a read-only workspace.
-For a separate n8n host, place the gateway behind a TLS reverse proxy with request
-deadlines, connection limits and rate limiting. Bind to an interface reachable by
-that proxy using `--listen`. Do not mount the Docker socket or your home directory.
+The gateway only listens on loopback. For a separate n8n host or container, run a
+TLS reverse proxy with request deadlines, connection limits and rate limiting on
+the gateway's host (or in its network namespace) and point n8n at the proxy.
+Do not mount the Docker socket or your home directory.
 The gateway does not need Docker to evaluate commands.
 
 ## Credentials

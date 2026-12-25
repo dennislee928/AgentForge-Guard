@@ -53,8 +53,10 @@ before binding, reloads per request, and refuses decisions if the policy changes
 disappears or becomes invalid. Existing CLI trust-pin changes are also refused.
 A restart with an explicitly reviewed new hash adopts a new policy.
 
-Default binding is loopback. Use a TLS reverse proxy for remote n8n instances,
-with request deadlines, connection limits and rate limiting. Run as an
+The gateway refuses to listen on anything but loopback, because it serves plain
+HTTP. For remote n8n instances, run a TLS reverse proxy on the gateway's host (or
+in its network namespace), with request deadlines, connection limits and rate
+limiting. Run as an
 unprivileged service account with a minimal PATH and read-only policy/workspace.
 
 Evaluation uses the gateway's filesystem, home and PATH, not n8n's or a future
