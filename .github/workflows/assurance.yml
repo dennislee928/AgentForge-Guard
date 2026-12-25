@@ -44,7 +44,7 @@ jobs:
         with:
           tool: cargo-llvm-cov
       # Branch instrumentation needs nightly. Reported only, no threshold yet.
-      - run: cargo llvm-cov --workspace --locked --branch --summary-only -- --include-ignored
+      - run: cargo +nightly llvm-cov --workspace --locked --branch --summary-only -- --include-ignored
         env:
           AFG_NO_TTY: "1"
 
