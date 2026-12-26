@@ -76,3 +76,12 @@ A control without evidence stays Unmet.
 | VM-05.01, VM-05.02, VM-06.01 | [Scanning policy](../SECURITY.md#dependency-and-code-scanning-policy) |
 | VM-05.03 | cargo-deny and OSV-Scanner are required checks on `main` |
 | VM-06.02 | A ruleset blocks merges on CodeQL errors and high or higher security alerts |
+
+## Best Practices Gold
+
+| Criterion | Evidence |
+|---|---|
+| code_review_standards | [Code review](../CONTRIBUTING.md#code-review) |
+| security_review | [Security review record](security-review.md) |
+| build_reproducible | The `reproducible` job in [assurance.yml](../.github/workflows/assurance.yml) |
+| test_invocation, test_continuous_integration | `cargo test --workspace`, run by [ci.yml](../.github/workflows/ci.yml) |
