@@ -177,12 +177,9 @@ fn decode_stream(s: WireStream) -> Result<Captured, ExecutionError> {
 impl CloudflareExecutor {
     pub fn new(cfg: CloudflareConfig) -> Result<Self, ExecutionError> {
         let e = &cfg.endpoint;
-        let loopback = ["http://127.0.0.1:", "http://localhost:", "http://[::1]:"]
-            .iter()
-            .any(|p| e.starts_with(p));
-        if !(e.starts_with("https://") || loopback) {
+        if !afg_core::validate::is_allowed_endpoint(e) {
             return Err(ExecutionError::InvalidRequest(
-                "the Cloudflare endpoint must be https".into(),
+                "the Cloudflare endpoint must be https, without credentials".into(),
             ));
         }
         if cfg.key.len() < 32 {
@@ -207,6 +204,8 @@ impl CloudflareExecutor {
         let agent: ureq::Agent = ureq::Agent::config_builder()
             .http_status_as_error(false)
             .timeout_global(Some(timeout))
+            // A redirect could lead to another host or to plain http.
+            .max_redirects(0)
             .build()
             .into();
         let url = format!("{}{path}", self.cfg.endpoint);
@@ -437,5 +436,67 @@ mod tests {
             })
             .is_ok()
         );
+    }
+
+    fn config_for(endpoint: String) -> CloudflareConfig {
+        CloudflareConfig {
+            endpoint,
+            key: vec![7; 32],
+            network: NetworkPolicy::None,
+            max_upload_bytes: 1,
+            snapshot: SnapshotOptions {
+                protected: afg_core::paths::ProtectedPaths::new(None, Path::new("/"), &[]),
+                max_total_bytes: 1,
+                max_files: 1,
+            },
+        }
+    }
+
+    #[test]
+    fn endpoint_cannot_disguise_a_remote_host_as_loopback() {
+        for url in [
+            "http://127.0.0.1:80@remote.example/",
+            "http://localhost:x@remote.example",
+            "http://[::1]:1@remote.example",
+        ] {
+            assert!(
+                CloudflareExecutor::new(config_for(url.into())).is_err(),
+                "{url}"
+            );
+        }
+        assert!(CloudflareExecutor::new(config_for("http://127.0.0.1:8787".into())).is_ok());
+    }
+
+    #[test]
+    fn redirects_are_not_followed() {
+        use std::io::{Read, Write};
+        let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let target = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        target.set_nonblocking(true).unwrap();
+        let location = format!("http://{}/stolen", target.local_addr().unwrap());
+        let endpoint = format!("http://{}", server.local_addr().unwrap());
+        let handle = std::thread::spawn(move || {
+            let (mut s, _) = server.accept().unwrap();
+            let mut seen = Vec::new();
+            let mut buf = [0; 1024];
+            while !seen.ends_with(b"{}") {
+                let n = s.read(&mut buf).unwrap();
+                assert_ne!(n, 0);
+                seen.extend_from_slice(&buf[..n]);
+            }
+            write!(
+                s,
+                "HTTP/1.1 302 Found\r\nLocation: {location}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n"
+            )
+            .unwrap();
+        });
+        let result = CloudflareExecutor::new(config_for(endpoint)).unwrap().post(
+            "/run",
+            "{}",
+            Duration::from_secs(2),
+        );
+        handle.join().unwrap();
+        assert!(target.accept().is_err(), "the redirect was followed");
+        assert_eq!(result.unwrap().0, 302);
     }
 }
