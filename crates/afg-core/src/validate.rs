@@ -398,4 +398,114 @@ mod tests {
                 .any(|e| e.contains("at least one backend"))
         );
     }
+
+    /// Every `path` that has an issue of `severity` after `change`.
+    fn paths_of(severity: Severity, change: impl FnOnce(&mut Policy)) -> Vec<String> {
+        let mut p = parse("");
+        change(&mut p);
+        validate(&p)
+            .into_iter()
+            .filter(|i| i.severity == severity)
+            .map(|i| i.path)
+            .collect()
+    }
+
+    #[test]
+    fn enabled_cloudflare_backend_is_checked_field_by_field() {
+        let errors = paths_of(Severity::Error, |p| {
+            let cf = &mut p.execution.backends.cloudflare;
+            cf.enabled = true;
+            cf.timeout_seconds = 0;
+            cf.max_upload_mb = 0;
+        });
+        for field in ["endpoint", "timeoutSeconds", "maxUploadMb"] {
+            let path = format!("execution.backends.cloudflare.{field}");
+            assert!(errors.contains(&path), "{path} in {errors:?}");
+        }
+        let errors = paths_of(Severity::Error, |p| {
+            let cf = &mut p.execution.backends.cloudflare;
+            cf.enabled = true;
+            cf.endpoint = Some("https://sandbox.invalid".into());
+            cf.timeout_seconds = 3601;
+        });
+        assert_eq!(errors, ["execution.backends.cloudflare.timeoutSeconds"]);
+        let warnings = paths_of(Severity::Warning, |p| {
+            let cf = &mut p.execution.backends.cloudflare;
+            cf.enabled = true;
+            cf.endpoint = Some("http://localhost:8787".into());
+            cf.network = Network::Bridge;
+        });
+        assert!(warnings.contains(&"execution.backends.cloudflare.network".into()));
+    }
+
+    #[test]
+    fn plain_http_is_accepted_only_for_loopback() {
+        for url in ["http://127.0.0.1:1", "http://localhost:1", "http://[::1]:1"] {
+            assert!(is_loopback_http(url), "{url}");
+        }
+        for url in [
+            "http://10.0.0.1:1",
+            "http://localhost.invalid:1",
+            "ftp://localhost:1",
+        ] {
+            assert!(!is_loopback_http(url), "{url}");
+        }
+    }
+
+    #[test]
+    fn weakened_isolation_and_audit_settings_warn() {
+        let warnings = paths_of(Severity::Warning, |p| {
+            let c = &mut p.execution.backends.container;
+            c.enabled = true;
+            c.network = Network::Bridge;
+            c.read_only_rootfs = false;
+            p.audit.redact_secrets = false;
+        });
+        for path in [
+            "execution.backends.container.network",
+            "execution.backends.container.readOnlyRootfs",
+            "audit.redactSecrets",
+        ] {
+            assert!(warnings.contains(&path.into()), "{path} in {warnings:?}");
+        }
+    }
+
+    #[test]
+    fn non_finite_cpus_zero_local_timeout_and_blank_names_are_errors() {
+        let errors = paths_of(Severity::Error, |p| {
+            p.project.name = "  ".into();
+            p.execution.backends.local.timeout_seconds = 0;
+            let c = &mut p.execution.backends.container;
+            c.enabled = true;
+            c.cpus = f64::INFINITY;
+        });
+        for path in [
+            "project.name",
+            "execution.backends.local.timeoutSeconds",
+            "execution.backends.container.cpus",
+        ] {
+            assert!(errors.contains(&path.into()), "{path} in {errors:?}");
+        }
+    }
+
+    #[test]
+    fn rules_without_id_or_command_and_backends_on_other_effects() {
+        let p = parse(
+            "rules:\n  - { id: ' ', effect: allow, commands: [] }\n  - { id: b, effect: allow, commands: [[]] }\n  - { id: c, effect: deny, backend: local, commands: [[rm]] }\n  - { id: d, effect: allow, backend: container, commands: [[ls]] }\n  - { id: e, effect: require-approval, commands: [[cp]], denyArgs: [-r] }\n",
+        );
+        let issues: Vec<String> = validate(&p).iter().map(ToString::to_string).collect();
+        for needle in [
+            "rules[0].id",
+            "at least one command",
+            "rules[1].commands[0]",
+            "ignored on `deny` rules",
+            "rules[3].backend",
+            "rules[4]",
+        ] {
+            assert!(
+                issues.iter().any(|i| i.contains(needle)),
+                "{needle} in {issues:#?}"
+            );
+        }
+    }
 }

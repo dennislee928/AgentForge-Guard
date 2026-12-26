@@ -836,3 +836,135 @@ mod tests {
         std::fs::remove_dir_all(&root).unwrap();
     }
 }
+
+#[cfg(test)]
+mod wrapper_and_option_tests {
+    use super::*;
+
+    fn run(command: &str) -> Normalized {
+        let argv: Vec<String> = command.split(' ').map(str::to_owned).collect();
+        let env = Env {
+            cwd: Path::new("/work"),
+            path: None,
+        };
+        normalize(&argv, &env)
+    }
+
+    #[test]
+    fn known_wrapper_options_are_unwrapped_to_the_inner_command() {
+        for command in [
+            "nohup ls",
+            "time -p ls",
+            "command ls",
+            "command -p ls",
+            "command -- ls",
+            "exec ls",
+            "exec -- ls",
+            "nice ls",
+            "nice -n 5 ls",
+            "nice -n5 ls",
+            "nice -5 ls",
+            "nice --adjustment=5 ls",
+            "nice -- ls",
+            "timeout 5 ls",
+            "timeout -s KILL 5 ls",
+            "timeout --foreground 5 ls",
+            "timeout --signal=KILL 5 ls",
+            "timeout -- 5 ls",
+            "env ls",
+            "env -i ls",
+            "env -u HOME ls",
+            "env --unset=HOME ls",
+            "env -uHOME ls",
+            "env -- ls",
+        ] {
+            let n = run(command);
+            assert_eq!(n.name, "ls", "{command}");
+            assert!(n.opaque.is_empty(), "{command}: {:?}", n.opaque);
+        }
+    }
+
+    #[test]
+    fn unknown_wrapper_options_are_opaque() {
+        for command in [
+            "command -x ls",
+            "exec -c ls",
+            "nice --bad ls",
+            "timeout --bad 5 ls",
+            "timeout --foreground",
+            "env -S ls",
+            "env A=1 ls",
+            "env -- A=1 ls",
+        ] {
+            assert!(run(command).is_opaque(), "{command}");
+        }
+    }
+
+    #[test]
+    fn a_wrapper_with_nothing_to_wrap_is_judged_as_itself() {
+        for command in ["nohup", "env", "nice", "command -v ls"] {
+            let first = command.split(' ').next().unwrap();
+            assert_eq!(run(command).name, first, "{command}");
+        }
+    }
+
+    #[test]
+    fn indirect_execution_is_opaque() {
+        for command in [
+            "find . -exec rm {} +",
+            "find . -delete",
+            "find . -fprint out",
+            "find . -fls out",
+            "npm exec thing",
+            "pnpm dlx thing",
+            "yarn x thing",
+            "rustup run stable cargo",
+            "python3.12 script.py",
+            "Rscript script.r",
+            "lｓ",
+        ] {
+            assert!(run(command).is_opaque(), "{command}");
+        }
+        for command in ["find . -name x", "npm test", "rustup show"] {
+            assert!(!run(command).is_opaque(), "{command}");
+        }
+    }
+
+    #[test]
+    fn git_global_options() {
+        assert_eq!(run("git --no-pager status").args, ["status"]);
+        assert_eq!(run("git -C sub status").cwd, Path::new("/work/sub"));
+        assert_eq!(run("git --version").args, ["--version"]);
+        assert!(run("git --no-pager").args.is_empty());
+        assert!(run("git -C").is_opaque());
+        assert!(run("git --git-dir=/x status").is_opaque());
+    }
+
+    #[test]
+    fn assignments_need_a_valid_name() {
+        assert!(is_assignment("A_1=x"));
+        for s in ["=x", "1A=x", "A-B=x", "plain"] {
+            assert!(!is_assignment(s), "{s}");
+        }
+    }
+
+    #[test]
+    fn every_opaque_reason_names_what_it_found() {
+        let reasons = [
+            OpaqueReason::Shell("sh".into()),
+            OpaqueReason::Interpreter("node".into()),
+            OpaqueReason::Indirect("xargs".into()),
+            OpaqueReason::Wrapper("env -S".into()),
+            OpaqueReason::GitOption("-c".into()),
+            OpaqueReason::ShellSyntax("|".into()),
+            OpaqueReason::SuspiciousCharacters(2),
+            OpaqueReason::NonAsciiExecutable("lｓ".into()),
+            OpaqueReason::UntrustedPath("./ls".into()),
+        ];
+        for (reason, needle) in reasons.iter().zip([
+            "sh", "node", "xargs", "env -S", "-c", "|", "2", "lｓ", "./ls",
+        ]) {
+            assert!(reason.to_string().contains(needle), "{reason:?}");
+        }
+    }
+}
