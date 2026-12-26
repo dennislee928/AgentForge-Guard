@@ -28,7 +28,8 @@ test('npm artifact includes exactly the declared runtime assets and loads with t
     const extracted = spawnSync('tar', ['-xzf', path.join(scratch, manifest.filename), '-C', scratch], { encoding: 'utf8', env: { PATH: process.env.PATH }, timeout: 10000 });
     assert.equal(extracted.status, 0, extracted.stderr);
     const destination = path.join(scratch, 'package');
-    fs.symlinkSync(path.join(root, 'node_modules'), path.join(destination, 'node_modules'), 'dir');
+    // Dependencies are installed in the workspace root, packages/.
+    fs.symlinkSync(path.resolve(root, '../node_modules'), path.join(destination, 'node_modules'), 'dir');
     for (const file of [...pkg.n8n.nodes, ...pkg.n8n.credentials]) {
       const exported = require(path.join(destination, file));
       const Class = Object.values(exported)[0];

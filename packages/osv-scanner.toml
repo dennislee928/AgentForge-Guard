@@ -1,0 +1,3 @@
+# Read by OSV-Scanner for packages/package-lock.json. Give a reason for each
+# ignored advisory here and state it in openvex.json.
+IgnoredVulns = []

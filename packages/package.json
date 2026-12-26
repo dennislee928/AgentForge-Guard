@@ -1,0 +1,21 @@
+{
+  "name": "afg-npm-workspace",
+  "private": true,
+  "workspaces": [
+    "n8n-nodes-agentforge-guard"
+  ],
+  "overrides": {
+    "@langchain/classic": {
+      "uuid": "11.1.1"
+    },
+    "@langchain/community": {
+      "uuid": "11.1.1"
+    },
+    "@n8n/utils": {
+      "semver": "^7.8.6"
+    },
+    "css-select": "7.0.0",
+    "minimatch@^10.0.0": "11.0.21",
+    "rimraf": "6.1.6"
+  }
+}

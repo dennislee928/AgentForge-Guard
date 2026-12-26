@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: packages/n8n-nodes-agentforge-guard/package-lock.json
+          cache-dependency-path: packages/package-lock.json
       - name: Tag must match the independent integration version
         env:
           RELEASE_TAG: ${{ github.ref_name }}
