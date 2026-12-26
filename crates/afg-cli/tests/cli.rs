@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! End-to-end CLI tests: init → doctor → run → audit, on a temporary copy
 //! of the polyglot fixture. `AFG_NO_TTY` is always set, so approval prompts
 //! can never block a test run.

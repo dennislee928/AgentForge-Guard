@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! The Go detector, now driven by language-profiles/go.yaml (T10.1). These
 //! are the original Go detector tests, kept unchanged in intent.
 

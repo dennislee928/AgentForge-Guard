@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `afg run` through the Cloudflare backend, end to end against the mock
 //! Worker (T11.5).
 

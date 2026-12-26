@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! `afg approve`: a human approves a pending request from their own terminal.
 //! afg refuses to run itself, so an agent confined to afg cannot reach this
 //! command.

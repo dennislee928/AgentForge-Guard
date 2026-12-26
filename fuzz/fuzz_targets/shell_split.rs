@@ -1,4 +1,9 @@
 #![no_main]
+
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Shell-string tokenizing never panics, and re-quoting its output
 //! reproduces the same commands.
 use afg_core::shell::split_commands;

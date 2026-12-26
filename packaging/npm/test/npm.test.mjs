@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 // node --test packaging/npm/test/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

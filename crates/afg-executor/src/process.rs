@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Process spawning shared by every backend: no shell, a cleared
 //! environment, closed stdin, bounded capture and a process-group kill.
 

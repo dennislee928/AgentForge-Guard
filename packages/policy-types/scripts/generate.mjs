@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 // Generate src/policy.ts from ../../agentforge.schema.json.
 // With --check, fail if the committed file differs (CI drift check, T11.1).
 import { readFile, writeFile } from "node:fs/promises";
@@ -9,6 +13,8 @@ const outUrl = new URL("src/policy.ts", here);
 
 const schema = JSON.parse(await readFile(schemaUrl, "utf8"));
 const banner =
+  "/* SPDX-" + "FileCopyrightText: 2026 Pei-Chen Lee */\n" +
+  "/* SPDX-" + "License-Identifier: MIT OR Apache-2.0 */\n" +
   "/* Generated from agentforge.schema.json by scripts/generate.mjs. Do not edit. */\n" +
   "/* Regenerate: pnpm --filter @agentforge/policy-types generate */";
 const ts = await compile(schema, "Policy", {

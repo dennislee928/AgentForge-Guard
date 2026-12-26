@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 // Build the npm packages from a release's dist/ directory.
 //
 //   node packaging/npm/assemble.mjs <dist-dir> <version> <out-dir>

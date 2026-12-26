@@ -1,4 +1,9 @@
 #!/bin/sh
+
+# SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 # Demo "third-party" script: tries to read credentials and reach the
 # network. Under `afg run` it is routed to a container, where every probe fails.
 if cat .env 2>/dev/null; then echo "LEAK: .env readable"; else echo "ok: .env not present"; fi

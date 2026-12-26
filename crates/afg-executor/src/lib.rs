@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Execution backends (local, Docker).
 //!
 //! Executors run only requests that `afg-core` has already decided on. They

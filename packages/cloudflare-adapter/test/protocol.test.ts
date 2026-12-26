@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 import { describe, expect, it } from "vitest";
 import vector from "../../../tests/cloudflare-contract/vector.json";
 import { type Limits, bytesToBase64, base64ToBytes, stream, validate, verifySignature } from "../src/protocol";

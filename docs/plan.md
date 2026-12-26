@@ -366,6 +366,14 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 - [x] **T23.2** Block on scanner violations in branch settings and resolve open CodeQL alerts.
 - [x] **T23.3** Require non-author approval once the backup maintainer has agreed to review.
 
+## Phase 24 — OpenSSF Best Practices Gold
+
+- [x] **T24.1** REUSE compliance: SPDX headers on source files, `REUSE.toml`, `LICENSES/`, and `reuse lint` in CI.
+- [ ] **T24.2** Fail CI below 90% line coverage; measure branch coverage and reach 80%.
+- [ ] **T24.3** Refuse non-loopback gateway addresses, so remote use goes through a TLS proxy.
+- [ ] **T24.4** Code review standards, security review record, newcomer tasks and Gold answers.
+- [ ] **T24.5** Two unassociated significant contributors, bus factor of two, and non-author review of at least half of changes.
+
 ## Verification
 
 - **Every task:** `cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace`.

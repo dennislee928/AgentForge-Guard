@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! CI definitions must not splice caller-controlled values into shell scripts
 //! (OSPS-BR-01.01). Pass them through `env:` and quote the variable instead.
 

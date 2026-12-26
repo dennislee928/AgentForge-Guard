@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 // AgentForge Guard adoption dashboard: npm download counts for every
 // agentforge-guard package, from npm's public API. Free plan only: no storage,
 // no bindings. One upstream request per refresh, cached for an hour.

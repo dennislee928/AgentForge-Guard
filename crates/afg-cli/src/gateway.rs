@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Evaluation-only HTTP transport. All policy decisions come from afg-core.
 
 use std::ffi::OsString;

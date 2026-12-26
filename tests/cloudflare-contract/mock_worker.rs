@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! A mock of packages/cloudflare-adapter for contract tests (T11.5). It
 //! applies the same checks as the Worker: the HMAC signature over the raw
 //! body, the protocol fields, and unpacking the tar archive. It records

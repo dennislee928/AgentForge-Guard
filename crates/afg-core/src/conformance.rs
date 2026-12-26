@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Policy conformance fixtures (`tests/policy-fixtures/*.yaml`).
 //!
 //! Every entry point that makes or relays decisions (the CLI, agent hooks and

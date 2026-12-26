@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! The local backend: runs an approved argv directly on the host.
 //!
 //! - There is no shell. `argv[0]` must be an absolute path that `afg-core`

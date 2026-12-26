@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 # Homebrew formula template for a tap (for example dennislee928/homebrew-tap).
 # The release workflow publishes the tarballs and SHA256SUMS; replace VERSION
 # and each sha256 from that file when you update the tap.

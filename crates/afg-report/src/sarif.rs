@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Audit reports: a JSON summary and SARIF 2.1.0 (for GitHub Code Scanning).
 //!
 //! Denials, refused approvals, approval-gated runs and execution errors

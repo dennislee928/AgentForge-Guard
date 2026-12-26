@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Workspace snapshots for isolated backends.
 //!
 //! A container never sees the live tree. It gets a copy, built from a

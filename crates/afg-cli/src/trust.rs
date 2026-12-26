@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Policy trust pinning (T13.2 review).
 //!
 //! `afg init` and `afg policy trust` (run by a human) record the policy's

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT
+
 import type { IDataObject } from 'n8n-workflow';
 
 export function gatewayUrl(value: unknown): string {

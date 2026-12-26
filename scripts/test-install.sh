@@ -1,4 +1,9 @@
 #!/bin/sh
+
+# SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 # Tests install.sh against a fake local release (file:// URLs). No network.
 set -eu
 root=$(cd "$(dirname "$0")/.." && pwd)

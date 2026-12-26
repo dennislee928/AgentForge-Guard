@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 # README demos 2 and 3, run as CI checks (docs/plan.md T6.2).
 #   2. `terraform destroy` is denied, with audit evidence.
 #   3. An untrusted script runs in a Docker sandbox, cannot read the host's

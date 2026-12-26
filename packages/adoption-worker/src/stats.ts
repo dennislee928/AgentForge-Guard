@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+//
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 // Pure functions: build the npm query, summarize the response, render HTML.
 // No network and no Workers APIs here, so everything is unit-testable.
 

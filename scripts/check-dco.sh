@@ -1,4 +1,9 @@
 #!/bin/sh
+
+# SPDX-FileCopyrightText: 2026 Pei-Chen Lee
+#
+# SPDX-License-Identifier: MIT OR Apache-2.0
+
 # Merge commits are exempt. Fail unless every other commit in BASE..HEAD carries its author's
 # Developer Certificate of Origin sign-off (git commit -s).
 # Usage: check-dco.sh BASE HEAD
