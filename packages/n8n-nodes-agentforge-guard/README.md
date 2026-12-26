@@ -50,9 +50,10 @@ Then start the gateway in the reviewed project directory:
 target/debug/afg gateway --listen 127.0.0.1:8787 --policy-hash sha256:REPLACE_WITH_REVIEWED_HASH
 ```
 
-The published CLI `1.0.0-rc.6` predates the gateway; build this source revision
-until a release containing the gateway is published. The integration's `0.1.0`
-version is independent of the CLI version.
+The gateway is also included in the published CLI from `1.0.0-rc.7`. Install it
+with `npm install -g agentforge-guard@1.0.0-rc.7` (npm's `latest` tag may still
+point to an earlier release) and run `afg` in place of `target/debug/afg`. The
+integration's `0.1.0` version is independent of the CLI version.
 
 Use an unprivileged service account, minimal PATH and a read-only workspace.
 The gateway only listens on loopback. For a separate n8n host or container, run a
