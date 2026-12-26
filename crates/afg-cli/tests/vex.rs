@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 
 //! Every advisory a scanner is told to ignore must be accounted for in
-//! `openvex.json`, and the VEX document must not outlive the ignore.
+//! `openvex.json`. A statement may stay after its ignore is removed, because it
+//! still describes earlier revisions.
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -14,10 +15,7 @@ fn read(relative: &str) -> String {
 }
 
 fn ignored() -> BTreeSet<String> {
-    let config: toml::Table = toml::from_str(&read(
-        "packages/n8n-nodes-agentforge-guard/osv-scanner.toml",
-    ))
-    .expect("TOML");
+    let config: toml::Table = toml::from_str(&read("packages/osv-scanner.toml")).expect("TOML");
     config["IgnoredVulns"]
         .as_array()
         .expect("list")
@@ -27,7 +25,7 @@ fn ignored() -> BTreeSet<String> {
 }
 
 #[test]
-fn vex_covers_exactly_the_ignored_advisories() {
+fn vex_covers_every_ignored_advisory() {
     let vex: serde_json::Value = serde_json::from_str(&read("openvex.json")).expect("JSON");
     let mut stated = BTreeSet::new();
     for statement in vex["statements"].as_array().expect("statements") {
@@ -37,5 +35,6 @@ fn vex_covers_exactly_the_ignored_advisories() {
         assert!(statement["justification"].is_string(), "{id}");
         assert!(statement["impact_statement"].is_string(), "{id}");
     }
-    assert_eq!(stated, ignored());
+    let unstated: Vec<_> = ignored().difference(&stated).cloned().collect();
+    assert!(unstated.is_empty(), "not in openvex.json: {unstated:?}");
 }
