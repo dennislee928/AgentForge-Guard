@@ -34,7 +34,9 @@ jobs:
       - run: npm audit --omit=dev
       - run: npm pack --dry-run --ignore-scripts
       - name: Install pinned self-hosted n8n runtime
-        run: npm install --prefix "$RUNNER_TEMP/afg-n8n" --no-audit --no-fund n8n@2.49.6
+        # n8n does not pin its own dependencies. The cutoff keeps packages that
+        # were published later out of this job; move it when n8n is updated.
+        run: npm install --prefix "$RUNNER_TEMP/afg-n8n" --no-audit --no-fund --before=2026-12-24T00:00:00Z n8n@2.49.6
       - name: Execute packed node in real n8n workflows
         run: npm test -- tests/runtime-smoke.cjs
         env:
