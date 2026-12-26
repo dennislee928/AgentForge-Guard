@@ -251,7 +251,7 @@ Users install a released binary without cloning the repository. Go users use the
 
 - [x] **T14.12** Prepare `1.0.0-rc.6`: update workspace, lockfile and installation examples for the merged integrity/test improvements, preserve release-candidate status, and pass local release checks. Fmt, clippy, 187 Rust tests, cargo-deny, 18 npm tests and verification of all five packaged crates passed.
 - [x] **T14.14** Prepare `1.0.0-rc.7`: update the workspace, lockfile, installation examples and release notes.
-- [ ] **T14.15** Publish `1.0.0-rc.7`: tag the exact commit after CI and Security pass; verify artifacts, provenance, signatures and registry versions. Published 2026-12-25 from `f49ee28` with registry versions confirmed; signature and provenance verification of downloaded assets is still to do.
+- [ ] **T14.15** Publish `1.0.0-rc.7`: tag the exact commit after CI and Security pass; verify artifacts, provenance, signatures and registry versions. Published 2026-12-25 from `f49ee28` with registry versions confirmed; build provenance of the downloaded `aarch64-apple-darwin` archive verified with `gh attestation verify`. The other archives and the cosign signatures are still to verify.
 - [ ] **T14.13** Publish `1.0.0-rc.6`: tag the exact commit after CI and Security pass; verify GitHub artifacts, npm signatures/attestations, package self-tests, host launcher version and crates.io publication. Request fresh Socket package reports after publication and distinguish pending scans from completed findings.
 - [x] **Release notes check** Before tagging an afg release, add one `## [vX.Y.Z]` section to `CHANGELOG.md` with the exact tag, including any prerelease suffix. Summarize the changes and upgrade impact. The release job checks for a single nonempty entry. Reviewers check the content. The n8n integration maintains its own `RELEASE.md`.
 
@@ -369,8 +369,8 @@ Order: Baseline Level 1, Scorecard 8.0+, Baseline Level 2, Silver. Evidence is i
 ## Phase 24 — OpenSSF Best Practices Gold
 
 - [x] **T24.1** REUSE compliance: SPDX headers on source files, `REUSE.toml`, `LICENSES/`, and `reuse lint` in CI.
-- [ ] **T24.2** Fail CI below 90% line coverage; measure branch coverage and reach 80%.
-- [ ] **T24.3** Refuse non-loopback gateway addresses, so remote use goes through a TLS proxy.
+- [x] **T24.2** Fail CI below 90% line coverage; measure branch coverage and reach 80%.
+- [x] **T24.3** Refuse non-loopback gateway addresses, so remote use goes through a TLS proxy.
 - [ ] **T24.4** Code review standards, security review record, newcomer tasks and Gold answers.
 - [ ] **T24.5** Two unassociated significant contributors, bus factor of two, and non-author review of at least half of changes.
 

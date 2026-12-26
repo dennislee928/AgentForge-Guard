@@ -22,6 +22,7 @@ Every decision goes into a **redacted audit log**, which you can export as SARIF
 [![SLSA build provenance](https://img.shields.io/badge/SLSA-build%20provenance-6f42c1)](VERIFYING.md)
 [![npm provenance](https://img.shields.io/badge/npm-provenance-cb3837?logo=npm)](https://www.npmjs.com/package/agentforge-guard)
 [![unsafe forbidden](https://img.shields.io/badge/unsafe-forbidden-brightgreen?logo=rust)](Cargo.toml)
+[![REUSE](https://img.shields.io/badge/REUSE-lint%20in%20CI-1f9ce4)](REUSE.toml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dennislee928/AgentForge-Guard/badge)](https://scorecard.dev/viewer/?uri=github.com/dennislee928/AgentForge-Guard)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18517/badge)](https://www.bestpractices.dev/projects/18517)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/18517/baseline)](https://www.bestpractices.dev/projects/18517)
