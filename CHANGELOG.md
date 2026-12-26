@@ -2,6 +2,12 @@
 
 These notes cover the initial source snapshot and the 1.0.0 release candidates. Dates are in UTC. The release candidates are intended for evaluation. See the [security policy](SECURITY.md) for review status and reporting instructions.
 
+## Unreleased
+
+The Cloudflare endpoint check now examines the whole host. Before, an address such as `http://127.0.0.1:80@remote.example/` passed as loopback, so a trusted policy containing it would have sent commands and workspace snapshots to a remote host without encryption. The backend client also no longer follows redirects.
+
+**Upgrade impact.** A Cloudflare endpoint that contains credentials or answers with a redirect is refused. Configure the final `https://` address instead.
+
 ## [v1.0.0-rc.7](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.7) · 2026-12-24
 
 `afg gateway` serves an authenticated HTTP API that only evaluates commands, for workflow integrations such as the n8n community node. It listens on loopback by default and needs the hash of the policy the operator reviewed.

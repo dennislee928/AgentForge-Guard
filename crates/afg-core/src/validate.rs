@@ -51,10 +51,46 @@ pub fn validate(policy: &Policy) -> Vec<Issue> {
     v.issues
 }
 
+/// The host and optional port of a URL after `scheme`. `None` if either is
+/// malformed or the URL could name a different host than it appears to, as in
+/// `http://127.0.0.1:80@host/`.
+fn host_and_port<'a>(url: &'a str, scheme: &str) -> Option<(&'a str, Option<u16>)> {
+    let authority = url.strip_prefix(scheme)?.split(['/', '?', '#']).next()?;
+    let suspicious = |c: char| matches!(c, '@' | '\\') || c.is_whitespace() || c.is_control();
+    if authority.contains(suspicious) {
+        return None;
+    }
+    // An IPv6 address is in brackets, because it contains colons itself.
+    let host_len = if authority.starts_with('[') {
+        authority.find(']')? + 1
+    } else {
+        authority.find(':').unwrap_or(authority.len())
+    };
+    let (host, rest) = authority.split_at(host_len);
+    if matches!(host, "" | "[]") {
+        return None;
+    }
+    if rest.is_empty() {
+        return Some((host, None));
+    }
+    let port = rest.strip_prefix(':')?;
+    if !port.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    Some((host, Some(port.parse().ok()?)))
+}
+
 fn is_loopback_http(u: &str) -> bool {
-    ["http://127.0.0.1:", "http://localhost:", "http://[::1]:"]
-        .iter()
-        .any(|p| u.starts_with(p))
+    matches!(
+        host_and_port(u, "http://"),
+        Some(("127.0.0.1" | "localhost" | "[::1]", Some(_)))
+    )
+}
+
+/// Whether a remote backend may use this endpoint: https, or plain http to a
+/// loopback test server.
+pub fn is_allowed_endpoint(url: &str) -> bool {
+    host_and_port(url, "https://").is_some() || is_loopback_http(url)
 }
 
 pub fn has_errors(issues: &[Issue]) -> bool {
@@ -116,9 +152,9 @@ impl Validator {
         if cf.enabled {
             match cf.endpoint.as_deref() {
                 None => self.err("execution.backends.cloudflare.endpoint", "required when the backend is enabled"),
-                Some(u) if !(u.starts_with("https://") || is_loopback_http(u)) => self.err(
+                Some(u) if !is_allowed_endpoint(u) => self.err(
                     "execution.backends.cloudflare.endpoint",
-                    "must be an https:// URL (plain http is allowed only for loopback test servers)",
+                    "must be an https:// URL without credentials (plain http is allowed only for loopback test servers)",
                 ),
                 Some(_) => {}
             }
@@ -341,6 +377,52 @@ mod tests {
             "execution: { backends: { cloudflare: { enabled: true, endpoint: 'http://127.0.0.1:8787' } } }\n",
         );
         assert!(errors(&p).is_empty());
+    }
+
+    #[test]
+    fn cloudflare_endpoint_cannot_disguise_its_host() {
+        for url in DISGUISED_ENDPOINTS {
+            let p = parse(&format!(
+                "execution: {{ backends: {{ cloudflare: {{ enabled: true, endpoint: '{url}' }} }} }}\n"
+            ));
+            assert!(
+                errors(&p).iter().any(|e| e.contains("endpoint")),
+                "{url} was accepted"
+            );
+        }
+    }
+
+    const DISGUISED_ENDPOINTS: &[&str] = &[
+        "http://127.0.0.1:80@remote.example/",
+        "http://localhost:x@remote.example",
+        "http://[::1]:1@remote.example:80/path",
+        "http://127.0.0.1:80\\@remote.example/",
+        "http://localhost:",
+        "http://localhost:80x",
+        "https://user:FAKE@remote.example/",
+        "https://",
+        "https:///path",
+        "https://:443",
+        "https://remote.example:",
+        "https://remote.example:x",
+        "https://remote.example:99999",
+        "https://remote.example:+443",
+        "https://[::1",
+        "https://[]:443",
+        "https://[::1]x",
+        "https://::1",
+    ];
+
+    #[test]
+    fn ordinary_https_endpoints_are_accepted() {
+        for url in [
+            "https://x.workers.dev",
+            "https://x.workers.dev:8443/path?q=a:b@c",
+            "https://[::1]",
+            "https://[::1]:8443/",
+        ] {
+            assert!(is_allowed_endpoint(url), "{url}");
+        }
     }
 
     #[test]
