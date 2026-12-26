@@ -8,6 +8,10 @@ The Cloudflare endpoint check now examines the whole host. Before, an address su
 
 **Upgrade impact.** A Cloudflare endpoint that contains credentials or answers with a redirect is refused. Configure the final `https://` address instead.
 
+`afg gateway --listen` now refuses addresses other than loopback, because the gateway serves plain HTTP.
+
+**Upgrade impact.** A setup where a proxy or container connects to the gateway over a network interface stops working. Run the TLS proxy on the same host as the gateway or in the same network namespace. See [the n8n API notes](docs/n8n-api.md).
+
 ## [v1.0.0-rc.7](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.7) · 2026-12-24
 
 `afg gateway` serves an authenticated HTTP API that only evaluates commands, for workflow integrations such as the n8n community node. It listens on loopback by default and needs the hash of the policy the operator reviewed.
