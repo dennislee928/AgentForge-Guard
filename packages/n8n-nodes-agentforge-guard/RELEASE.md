@@ -2,8 +2,8 @@ AgentForge Guard n8n integration 0.1.0 adds Policy Evaluate, Command Analyze and
 Security Validate using an authenticated HTTP gateway backed by `afg-core`.
 The package contains no native executables or runtime dependencies.
 
-Install the Rust/npm CLI `1.0.0-rc.7`, which includes the gateway
-(`npm install -g agentforge-guard@1.0.0-rc.7`). See the package README for setup
+Install the Rust/npm CLI `1.0.0-rc.8`, which includes the gateway
+(`npm install -g agentforge-guard@1.0.0-rc.8`). See the package README for setup
 and the API security boundary.
 
 The node preserves allow, deny, approval and routing decisions. Security Validate

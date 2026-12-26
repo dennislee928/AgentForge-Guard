@@ -2,7 +2,7 @@
 
 These notes cover the initial source snapshot and the 1.0.0 release candidates. Dates are in UTC. The release candidates are intended for evaluation. See the [security policy](SECURITY.md) for review status and reporting instructions.
 
-## Unreleased
+## [v1.0.0-rc.8](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.8) · 2026-12-26
 
 The Cloudflare endpoint check now examines the whole host. Before, an address such as `http://127.0.0.1:80@remote.example/` passed as loopback, so a trusted policy containing it would have sent commands and workspace snapshots to a remote host without encryption. The backend client also no longer follows redirects.
 
@@ -11,6 +11,8 @@ The Cloudflare endpoint check now examines the whole host. Before, an address su
 `afg gateway --listen` now refuses addresses other than loopback, because the gateway serves plain HTTP.
 
 **Upgrade impact.** A setup where a proxy or container connects to the gateway over a network interface stops working. Run the TLS proxy on the same host as the gateway or in the same network namespace. See [the n8n API notes](docs/n8n-api.md).
+
+Source files now carry SPDX license and copyright headers, checked in CI. The development tools of the n8n package no longer have known vulnerabilities; the published packages never contained them.
 
 ## [v1.0.0-rc.7](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.7) · 2026-12-24
 
