@@ -85,3 +85,7 @@ A control without evidence stays Unmet.
 | security_review | [Security review record](security-review.md) |
 | build_reproducible | The `reproducible` job in [assurance.yml](../.github/workflows/assurance.yml) |
 | test_invocation, test_continuous_integration | `cargo test --workspace`, run by [ci.yml](../.github/workflows/ci.yml) |
+| test_statement_coverage90 | The `coverage` job in [assurance.yml](../.github/workflows/assurance.yml) fails below 90% of lines |
+| test_branch_coverage80 | The `branch-coverage` job reports it (82.84% on 2026-12-26); no threshold is enforced |
+| copyright_per_file, license_per_file | SPDX headers and [REUSE.toml](../REUSE.toml), checked by `reuse lint` in [ci.yml](../.github/workflows/ci.yml) |
+| small_tasks | Issues labeled [good first issue](https://github.com/dennislee928/AgentForge-Guard/labels/good%20first%20issue) |
