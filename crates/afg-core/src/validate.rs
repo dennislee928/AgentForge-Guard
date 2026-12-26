@@ -51,28 +51,46 @@ pub fn validate(policy: &Policy) -> Vec<Issue> {
     v.issues
 }
 
-/// The `host[:port]` of a URL after `scheme`. `None` if it is empty or could
-/// name a different host than it appears to, as in `http://127.0.0.1:80@host/`.
-fn plain_authority<'a>(url: &'a str, scheme: &str) -> Option<&'a str> {
+/// The host and optional port of a URL after `scheme`. `None` if either is
+/// malformed or the URL could name a different host than it appears to, as in
+/// `http://127.0.0.1:80@host/`.
+fn host_and_port<'a>(url: &'a str, scheme: &str) -> Option<(&'a str, Option<u16>)> {
     let authority = url.strip_prefix(scheme)?.split(['/', '?', '#']).next()?;
     let suspicious = |c: char| matches!(c, '@' | '\\') || c.is_whitespace() || c.is_control();
-    (!authority.is_empty() && !authority.contains(suspicious)).then_some(authority)
+    if authority.contains(suspicious) {
+        return None;
+    }
+    // An IPv6 address is in brackets, because it contains colons itself.
+    let host_len = if authority.starts_with('[') {
+        authority.find(']')? + 1
+    } else {
+        authority.find(':').unwrap_or(authority.len())
+    };
+    let (host, rest) = authority.split_at(host_len);
+    if matches!(host, "" | "[]") {
+        return None;
+    }
+    if rest.is_empty() {
+        return Some((host, None));
+    }
+    let port = rest.strip_prefix(':')?;
+    if !port.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    Some((host, Some(port.parse().ok()?)))
 }
 
 fn is_loopback_http(u: &str) -> bool {
-    plain_authority(u, "http://")
-        .and_then(|a| a.rsplit_once(':'))
-        .is_some_and(|(host, port)| {
-            matches!(host, "127.0.0.1" | "localhost" | "[::1]")
-                && port.bytes().all(|b| b.is_ascii_digit())
-                && port.parse::<u16>().is_ok()
-        })
+    matches!(
+        host_and_port(u, "http://"),
+        Some(("127.0.0.1" | "localhost" | "[::1]", Some(_)))
+    )
 }
 
 /// Whether a remote backend may use this endpoint: https, or plain http to a
 /// loopback test server.
 pub fn is_allowed_endpoint(url: &str) -> bool {
-    plain_authority(url, "https://").is_some() || is_loopback_http(url)
+    host_and_port(url, "https://").is_some() || is_loopback_http(url)
 }
 
 pub fn has_errors(issues: &[Issue]) -> bool {
@@ -384,7 +402,28 @@ mod tests {
         "https://user:FAKE@remote.example/",
         "https://",
         "https:///path",
+        "https://:443",
+        "https://remote.example:",
+        "https://remote.example:x",
+        "https://remote.example:99999",
+        "https://remote.example:+443",
+        "https://[::1",
+        "https://[]:443",
+        "https://[::1]x",
+        "https://::1",
     ];
+
+    #[test]
+    fn ordinary_https_endpoints_are_accepted() {
+        for url in [
+            "https://x.workers.dev",
+            "https://x.workers.dev:8443/path?q=a:b@c",
+            "https://[::1]",
+            "https://[::1]:8443/",
+        ] {
+            assert!(is_allowed_endpoint(url), "{url}");
+        }
+    }
 
     #[test]
     fn constraints_on_deny_rules_rejected() {

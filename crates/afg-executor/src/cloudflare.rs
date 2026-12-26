@@ -475,8 +475,20 @@ mod tests {
         target.set_nonblocking(true).unwrap();
         let location = format!("http://{}/stolen", target.local_addr().unwrap());
         let endpoint = format!("http://{}", server.local_addr().unwrap());
+        server.set_nonblocking(true).unwrap();
         let handle = std::thread::spawn(move || {
-            let (mut s, _) = server.accept().unwrap();
+            // Give up after a while, so that a request that never arrives
+            // (for example because of a proxy) fails the test, not hangs it.
+            let deadline = std::time::Instant::now() + Duration::from_secs(5);
+            let mut s = loop {
+                match server.accept() {
+                    Ok((s, _)) => break s,
+                    Err(e) => assert!(std::time::Instant::now() < deadline, "no request: {e}"),
+                }
+                std::thread::sleep(Duration::from_millis(10));
+            };
+            s.set_nonblocking(false).unwrap();
+            s.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
             let mut seen = Vec::new();
             let mut buf = [0; 1024];
             while !seen.ends_with(b"{}") {
