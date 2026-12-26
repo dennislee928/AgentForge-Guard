@@ -8,3 +8,4 @@ docs/plan.md
 *.txt
 docs/plan.md
 /docs
+*.env
