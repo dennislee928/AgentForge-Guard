@@ -40,8 +40,8 @@ Every method installs a single command, **`afg`**.
 
 | You have | Install | Check |
 |---|---|---|
-| Node.js 18+ | `npm install -g agentforge-guard` | `afg --version` |
-| Node.js, without installing | `npx agentforge-guard --help` | |
+| Node.js 18+ | `npm install -g agentforge-guard@1.0.0-rc.8` | `afg --version` |
+| Node.js, without installing | `npx agentforge-guard@1.0.0-rc.8 --help` | |
 | Rust 1.89+ | `cargo install agentforge-guard --version 1.0.0-rc.8` | `afg --version` |
 | macOS or Linux, no Node or Rust | `curl -fsSL https://github.com/dennislee928/AgentForge-Guard/releases/download/v1.0.0-rc.8/install.sh \| AFG_VERSION=1.0.0-rc.8 sh` | `~/.local/bin/afg --version` |
 | Windows, no Node or Rust | Download `afg-v1.0.0-rc.8-x86_64-pc-windows-msvc.zip` from [Releases](https://github.com/dennislee928/AgentForge-Guard/releases) and put `afg.exe` on your `PATH` | `afg --version` |
