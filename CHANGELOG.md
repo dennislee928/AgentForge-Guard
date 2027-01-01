@@ -4,7 +4,7 @@ These notes cover the initial source snapshot and the 1.0.0 release candidates. 
 
 ## [v1.0.0-rc.8](https://github.com/dennislee928/AgentForge-Guard/releases/tag/v1.0.0-rc.8) · 2027-01-01
 
-The Cloudflare endpoint check now examines the whole host. Before, an address such as `http://127.0.0.1:80@remote.example/` passed as loopback, so a trusted policy containing it would have sent commands and workspace snapshots to a remote host without encryption. An `https://` address with an empty host or an invalid port was also accepted, and requests then went to port 443. The backend client also no longer follows redirects.
+The Cloudflare endpoint check now examines the whole host. Before, an address such as `http://127.0.0.1:80@remote.example/` passed as loopback, so a trusted policy containing it would have sent commands and workspace snapshots to a remote host without encryption. An `https://` address with an invalid port was also accepted, and requests then went to port 443; one with an empty host was accepted too, although it names no server. The backend client also no longer follows redirects.
 
 **Upgrade impact.** A Cloudflare endpoint that contains credentials, has an empty host or an invalid port, or answers with a redirect is refused. Configure the final `https://` address instead.
 
