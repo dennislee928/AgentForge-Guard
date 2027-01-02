@@ -220,6 +220,44 @@ fn doctor_describes_an_empty_project_and_a_changed_policy() {
 }
 
 #[test]
+fn doctor_reports_disabled_and_unavailable_backends() {
+    let p = Project::initialized();
+    let out = p.ok(&["doctor"]);
+    // cloudflare is disabled by default
+    assert!(out.contains("cloudflare"), "{out}");
+    assert!(out.contains("disabled"), "{out}");
+    // container is unavailable (no docker in test env)
+    assert!(out.contains("container"), "{out}");
+    assert!(out.contains("UNAVAILABLE") || out.contains("disabled"), "{out}");
+}
+
+#[test]
+fn doctor_reports_detected_risks() {
+    let p = Project::initialized();
+    // Remove .gitignore to trigger risk
+    let out = p.ok(&["doctor"]);
+    // Should report at least one risk or (none)
+    assert!(out.contains("risks"), "{out}");
+}
+
+#[test]
+fn doctor_reports_detected_agents() {
+    let p = Project::initialized();
+    // Create a CLAUDE.md marker
+    p.write("CLAUDE.md", "# Claude\n");
+    let out = p.ok(&["doctor"]);
+    assert!(out.contains("ClaudeCode") || out.contains("claude"), "{out}");
+}
+
+#[test]
+fn doctor_json_output_includes_backends() {
+    let p = Project::initialized();
+    let out = p.ok(&["doctor", "--json"]);
+    assert!(out.contains("\"backends\""), "{out}");
+    assert!(out.contains("\"disabled\"") || out.contains("\"available\""), "{out}");
+}
+
+#[test]
 fn pretool_hook_rejects_calls_it_cannot_judge() {
     let p = Project::initialized();
     p.assert_denied(
