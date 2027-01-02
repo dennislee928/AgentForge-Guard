@@ -22,7 +22,7 @@ jobs:
         with:
           toolchain: stable
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b  # v2
+      - uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd  # v2
         with:
           tool: cargo-llvm-cov
       # Includes the Docker isolation tests, so executor code is measured.
@@ -40,7 +40,7 @@ jobs:
         with:
           toolchain: nightly
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@4fead11d320dd82fe0017341561c0da863a5896b  # v2
+      - uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd  # v2
         with:
           tool: cargo-llvm-cov
       # Branch instrumentation needs nightly. Reported only, no threshold yet.
