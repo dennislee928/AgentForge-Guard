@@ -11,6 +11,6 @@
     "check": "node scripts/generate.mjs --check"
   },
   "devDependencies": {
-    "json-schema-to-typescript": "16.0.0"
+    "json-schema-to-typescript": "18.2.0"
   }
 }
